@@ -89,7 +89,7 @@ class Content {
 	 * @param string $html Sanitized Reader HTML.
 	 * @return string
 	 */
-	private static function get_visible_text( $html ) {
+	public static function get_visible_text( $html ) {
 		$parts = wp_html_split( $html );
 		foreach ( $parts as $index => $part ) {
 			if ( preg_match( '~^</?(?:address|article|aside|blockquote|br|caption|dd|details|div|dl|dt|fieldset|figcaption|figure|footer|form|h[1-6]|header|hr|li|main|nav|ol|p|pre|section|summary|table|td|th|tr|ul)\b~i', $part ) ) {

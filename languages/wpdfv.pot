@@ -143,7 +143,7 @@ msgid "Plugin must be installed before it can be activated."
 msgstr ""
 
 #: src/Admin/Upgrades.php:103
-msgid "WP Distraction Free View could not complete its Reader Mode settings upgrade. Existing settings were left unchanged."
+msgid "WP Distraction Free View could not complete its Reader Mode settings upgrade. The upgrade will be retried."
 msgstr ""
 
 #: src/Includes/Reader.php:152
@@ -751,4 +751,16 @@ msgstr ""
 #: assets/dist/js/wpdfv.js:1
 #: assets/src/js/frontend/wpdfv.js:495
 msgid "Close reader settings"
+msgstr ""
+
+#: src/Admin/SettingsApi.php assets/src/js/admin/wpdfv-admin.js
+msgid "Another settings save is in progress. Please try again."
+msgstr ""
+
+#: src/Admin/SettingsApi.php assets/src/js/admin/wpdfv-admin.js
+msgid "Settings changed in another session. Reload the page before saving."
+msgstr ""
+
+#: src/Admin/SettingsApi.php
+msgid "Labels must be text."
 msgstr ""

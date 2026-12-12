@@ -162,15 +162,20 @@ class Templates {
 	 * @return string
 	 */
 	public static function render_modal_content( \WP_Post $post ) {
-		$templates     = self::get_registered_templates();
-		$template_slug = self::get_selected_template_slug( $post );
-		$template      = $templates[ $template_slug ] ?? $templates[ self::DEFAULT_TEMPLATE ];
-		$previous_post = $GLOBALS['post'] ?? null;
-
-		$GLOBALS['post'] = $post; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Required for core post blocks in the modal template.
-		setup_postdata( $post );
+		$templates        = self::get_registered_templates();
+		$template_slug    = self::get_selected_template_slug( $post );
+		$template         = $templates[ $template_slug ] ?? $templates[ self::DEFAULT_TEMPLATE ];
+		$post_globals     = [ 'post', 'id', 'authordata', 'currentday', 'currentmonth', 'page', 'pages', 'multipage', 'more', 'numpages' ];
+		$previous_globals = [];
+		foreach ( $post_globals as $name ) {
+			if ( array_key_exists( $name, $GLOBALS ) ) {
+				$previous_globals[ $name ] = $GLOBALS[ $name ];
+			}
+		}
 
 		try {
+			$GLOBALS['post'] = $post; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Required for core post blocks in the modal template.
+			setup_postdata( $post );
 			$embed_filter = [ Reader::class, 'filter_supported_embed_html' ];
 			add_filter( 'embed_oembed_html', $embed_filter, 10, 2 );
 			add_filter( 'embed_handler_html', $embed_filter, 10, 2 );
@@ -181,14 +186,17 @@ class Templates {
 				}
 			);
 		} finally {
-			remove_filter( 'embed_oembed_html', $embed_filter, 10 );
-			remove_filter( 'embed_handler_html', $embed_filter, 10 );
-			wp_reset_postdata();
+			if ( isset( $embed_filter ) ) {
+				remove_filter( 'embed_oembed_html', $embed_filter, 10 );
+				remove_filter( 'embed_handler_html', $embed_filter, 10 );
+			}
 
-			if ( $previous_post instanceof \WP_Post ) {
-				$GLOBALS['post'] = $previous_post; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Restoring previous global post.
-			} elseif ( null === $previous_post ) {
-				unset( $GLOBALS['post'] );
+			foreach ( $post_globals as $name ) {
+				if ( array_key_exists( $name, $previous_globals ) ) {
+					$GLOBALS[ $name ] = $previous_globals[ $name ]; // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Restore caller post context.
+				} else {
+					unset( $GLOBALS[ $name ] ); // phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- Restore previously unset globals.
+				}
 			}
 		}
 

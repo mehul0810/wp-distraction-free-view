@@ -13,6 +13,20 @@ use WPDFV\Admin\SettingsApi;
  * Exposes protected settings API methods for focused unit tests.
  */
 class TestableSettingsApi extends SettingsApi {
+	/** Simulate the lock in focused PHP shim tests. */
+	protected function acquire_settings_lock() {
+		if ( ! empty( $GLOBALS['wpdfv_test_settings_lock'] ) ) {
+			return false;
+		}
+		$GLOBALS['wpdfv_test_settings_lock'] = true;
+		return 'test-lock';
+	}
+
+	/** Release the simulated lock. */
+	protected function release_settings_lock( $token ) {
+		$GLOBALS['wpdfv_test_settings_lock'] = false;
+	}
+
 	/**
 	 * Expose More Plugins data.
 	 *

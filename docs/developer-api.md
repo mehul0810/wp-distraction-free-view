@@ -24,6 +24,10 @@ Use the wpdfv_structured_reader_content filter to add or adjust public fields.
 Do not add private metadata, credentials, or information that is not intended
 for public readers.
 
+## Scripts from shortcodes
+
+The interactive reader runs scripts supplied by rendered shortcode content after the article opens. Enable shortcode providers whose scripts you trust. To disable script replay for all reader articles, add `add_filter( 'wpdfv_modal_content_scripts', '__return_empty_array' );` in site code. Embeds that rely on those scripts may then require their provider's fallback link.
+
 ## Reader Mode templates
 
 The wpdfv_modal_templates filter registers block-markup templates keyed by a

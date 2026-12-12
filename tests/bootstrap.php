@@ -77,6 +77,11 @@ function wpdfv_tests_reset_state() {
 		'inline_styles' => [],
 	];
 	$GLOBALS['wpdfv_test_options']              = [];
+	$GLOBALS['wpdfv_test_failed_options']       = [];
+	$GLOBALS['wpdfv_test_translations']         = [];
+	$GLOBALS['wpdfv_test_settings_lock']        = false;
+	$GLOBALS['wpdfv_test_before_option_update'] = null;
+	$GLOBALS['wpdfv_test_cache_deletes']        = [];
 	$GLOBALS['wpdfv_test_filters']              = [];
 	$GLOBALS['wpdfv_test_get_plugins_calls']    = 0;
 	$GLOBALS['wpdfv_test_get_post_types_calls'] = 0;
@@ -124,7 +129,20 @@ function get_option( $option, $default_value = false ) {
 	return array_key_exists( $option, $GLOBALS['wpdfv_test_options'] ) ? $GLOBALS['wpdfv_test_options'][ $option ] : $default_value;
 }
 
+function wp_cache_delete( $key, $group = '' ) {
+	$GLOBALS['wpdfv_test_cache_deletes'][] = [ $key, $group ];
+	return true;
+}
+
 function update_option( $option, $value, $autoload = null ) {
+	if ( in_array( $option, $GLOBALS['wpdfv_test_failed_options'] ?? [], true ) ) {
+		return false;
+	}
+	if ( 'wpdfv_settings' === $option && is_callable( $GLOBALS['wpdfv_test_before_option_update'] ?? null ) ) {
+		$callback                                   = $GLOBALS['wpdfv_test_before_option_update'];
+		$GLOBALS['wpdfv_test_before_option_update'] = null;
+		$callback();
+	}
 	$GLOBALS['wpdfv_test_options'][ $option ] = $value;
 
 	return true;
@@ -345,7 +363,7 @@ function is_post_publicly_viewable( $post = null ) {
 }
 
 function esc_html__( $text, $domain = 'default' ) {
-	return $text;
+	return esc_html( $GLOBALS['wpdfv_test_translations'][ $text ] ?? $text );
 }
 
 function esc_html_e( $text, $domain = 'default' ) {
@@ -353,7 +371,7 @@ function esc_html_e( $text, $domain = 'default' ) {
 }
 
 function __( $text, $domain = 'default' ) {
-	return $text;
+	return $GLOBALS['wpdfv_test_translations'][ $text ] ?? $text;
 }
 
 function _n( $single, $plural, $number, $domain = 'default' ) {
@@ -396,6 +414,10 @@ function wp_strip_all_tags( $text ) {
 	$text = preg_replace( '/<!--.*?-->/s', ' ', (string) $text );
 
 	return trim( strip_tags( $text ) );
+}
+
+function wp_html_split( $content ) {
+	return preg_split( '/(<[^>]+>)/', (string) $content, -1, PREG_SPLIT_DELIM_CAPTURE );
 }
 
 function wp_kses_post( $content ) {
@@ -522,6 +544,7 @@ function get_post_types( $args = [], $output = 'names' ) {
 
 require_once dirname( __DIR__ ) . '/config/constants.php';
 require_once dirname( __DIR__ ) . '/src/Includes/Templates.php';
+require_once dirname( __DIR__ ) . '/src/Includes/Content.php';
 require_once dirname( __DIR__ ) . '/src/Includes/Reader.php';
 require_once dirname( __DIR__ ) . '/src/Includes/Helpers.php';
 require_once dirname( __DIR__ ) . '/src/Includes/Actions.php';
@@ -532,3 +555,4 @@ require_once dirname( __DIR__ ) . '/src/Admin/SettingsApi.php';
 require_once dirname( __DIR__ ) . '/src/Includes/Shortcodes/Main.php';
 require_once dirname( __DIR__ ) . '/src/Plugin.php';
 require_once __DIR__ . '/TestableSettingsApi.php';
+require_once __DIR__ . '/TestableUpgrades.php';

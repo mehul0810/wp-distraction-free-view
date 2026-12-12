@@ -212,23 +212,105 @@ class SettingsApi {
 	 *
 	 * @param WP_REST_Request $request REST request.
 	 *
-	 * @return WP_REST_Response
+	 * @return WP_REST_Response|WP_Error
 	 */
 	public function update_settings_response( WP_REST_Request $request ) {
+		$lock = $this->acquire_settings_lock();
+		if ( false === $lock ) {
+			return new WP_Error( 'wpdfv_settings_busy', __( 'Another settings save is in progress. Please try again.', 'wp-distraction-free-view' ), [ 'status' => 409 ] );
+		}
+
+		try {
+			return $this->save_settings_response( $request );
+		} finally {
+			$this->release_settings_lock( $lock );
+		}
+	}
+
+	/**
+	 * Acquire a database-backed lock so overlapping saves cannot lose changes.
+	 *
+	 * @return string|false Lock token, or false if another request owns it.
+	 */
+	protected function acquire_settings_lock() {
+		return SettingsLock::acquire( $this->get_settings_key() );
+	}
+
+	/**
+	 * Release only the lock acquired by this request.
+	 *
+	 * @param string $token Lock token.
+	 * @return void
+	 */
+	protected function release_settings_lock( $token ) {
+		SettingsLock::release( $this->get_settings_key(), $token );
+	}
+
+	/**
+	 * Save the settings while holding the update lock.
+	 *
+	 * @param WP_REST_Request $request REST request.
+	 * @return WP_REST_Response|WP_Error
+	 */
+	protected function save_settings_response( WP_REST_Request $request ) {
 		$data = $request->get_json_params();
 
 		if ( ! is_array( $data ) ) {
 			$data = $request->get_body_params();
 		}
 
-		$settings          = $this->sanitize_settings_data( $data );
+		$data     = is_array( $data ) ? $data : [];
+		$original = isset( $data['_wpdfv_original'] ) && is_array( $data['_wpdfv_original'] ) ? $data['_wpdfv_original'] : [];
+		unset( $data['_wpdfv_original'] );
+		$can_edit_css = current_user_can( Reader::get_custom_css_capability() );
+		if ( ! $can_edit_css ) {
+			unset( $data['custom_css'], $original['custom_css'] );
+		}
+		foreach ( [ 'button_text', 'exit_button_text' ] as $label ) {
+			if ( array_key_exists( $label, $data ) && ! is_scalar( $data[ $label ] ) && null !== $data[ $label ] ) {
+				return new WP_Error( 'wpdfv_invalid_label', __( 'Labels must be text.', 'wp-distraction-free-view' ), [ 'status' => 400 ] );
+			}
+		}
+		// A request can have loaded the option before it acquired the lock.
+		SettingsLock::refresh( $this->get_settings_key() );
+		$this->invalidate_settings_request_cache();
+		$stored            = get_option( $this->get_settings_key(), [] );
+		$stored            = is_array( $stored ) ? $stored : [];
 		$existing_settings = $this->get_prepared_settings();
 
-		if ( ! current_user_can( Reader::get_custom_css_capability() ) ) {
+		foreach ( $original as $key => $value ) {
+			if ( array_key_exists( $key, $data ) && array_key_exists( $key, $existing_settings ) && $existing_settings[ $key ] !== $value ) {
+				return new WP_Error( 'wpdfv_settings_conflict', __( 'Settings changed in another session. Reload the page before saving.', 'wp-distraction-free-view' ), [ 'status' => 409 ] );
+			}
+		}
+
+		// Keep existing selections whose post types are temporarily unavailable.
+		$available_types   = array_keys( $this->get_public_post_types() );
+		$stored_types      = isset( $stored['where_to_display'] ) && is_array( $stored['where_to_display'] ) ? array_map( 'sanitize_key', $stored['where_to_display'] ) : [];
+		$unavailable_types = array_diff( $stored_types, $available_types );
+		if ( isset( $data['where_to_display'] ) && is_array( $data['where_to_display'] ) ) {
+			$data['where_to_display'] = array_merge( $data['where_to_display'], $unavailable_types );
+		}
+		$settings                     = $this->sanitize_settings_data( array_merge( $this->get_default_settings(), $stored, $data ) );
+		$settings['where_to_display'] = array_values( array_unique( array_merge( $settings['where_to_display'], $unavailable_types ) ) );
+
+		if ( ! $can_edit_css ) {
 			$settings['custom_css'] = isset( $existing_settings['custom_css'] ) ? $existing_settings['custom_css'] : '';
 		}
 
-		update_option( $this->get_settings_key(), $settings, false );
+		// Missing labels inherit the translation for the current visitor's locale.
+		$defaults = $this->get_default_settings();
+		foreach ( [ 'button_text', 'exit_button_text' ] as $label ) {
+			$submitted = array_key_exists( $label, $data );
+			$reset     = $submitted && ( null === $data[ $label ] || ( is_string( $data[ $label ] ) && '' === trim( $data[ $label ] ) ) );
+			$inherited = ! array_key_exists( $label, $stored ) && ( ! $submitted || $data[ $label ] === $defaults[ $label ] );
+			if ( $reset || $inherited ) {
+				unset( $settings[ $label ] );
+			}
+		}
+		if ( ! update_option( $this->get_settings_key(), $settings, false ) && get_option( $this->get_settings_key(), [] ) !== $settings ) {
+			return new WP_Error( 'wpdfv_settings_save_failed', __( 'Settings could not be saved.', 'wp-distraction-free-view' ), [ 'status' => 500 ] );
+		}
 		$this->invalidate_settings_request_cache();
 
 		return $this->get_settings_response();

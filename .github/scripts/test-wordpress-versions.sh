@@ -32,9 +32,6 @@ for series in "${series_list[@]}"; do
         | map(select(. == $series or startswith($series + ".")))
         | max_by(split(".") | map(tonumber)) // empty
     ' "$work_dir/releases.json")
-    if [[ -z "$version" && "$series" == 7.2 ]]; then
-        version=7.2-RC3
-    fi
     if [[ -z "$version" ]]; then
         echo "::error::No WordPress release found for $series"
         exit 1

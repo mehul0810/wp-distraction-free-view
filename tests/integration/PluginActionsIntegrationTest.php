@@ -177,7 +177,10 @@ class PluginActionsIntegrationTest extends TestCase {
 
 			switch_to_blog( $site_ids[0] );
 			$this->assertSame( WPDFV_VERSION, get_option( 'wpdfv_version' ) );
-			$this->assertSame( Reader::get_default_settings(), get_option( 'wpdfv_settings' ) );
+			$defaults = Reader::get_default_settings();
+			$this->assertSame( $defaults, Reader::get_settings() );
+			unset( $defaults['button_text'], $defaults['exit_button_text'] );
+			$this->assertSame( $defaults, get_option( 'wpdfv_settings' ) );
 			restore_current_blog();
 
 			switch_to_blog( $site_ids[1] );

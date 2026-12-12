@@ -40,6 +40,36 @@ class Upgrades {
 	 * @return void
 	 */
 	public function process_automatic_upgrades() {
+		$version = preg_replace( '/[^0-9.].*/', '', get_option( 'wpdfv_version' ) );
+		if ( $version && ! preg_match( '/^2\.[0-2]\./', $version ) && version_compare( $version, WPDFV_VERSION, '>=' ) ) {
+			return;
+		}
+
+		$lock = $this->acquire_settings_lock();
+		if ( false === $lock ) {
+			return;
+		}
+
+		try {
+			SettingsLock::refresh( 'wpdfv_settings' );
+			$this->process_locked_upgrades();
+		} finally {
+			$this->release_settings_lock( $lock );
+		}
+	}
+
+	/** Acquire the same settings lock used by the REST controller. */
+	protected function acquire_settings_lock() {
+		return SettingsLock::acquire( 'wpdfv_settings' );
+	}
+
+	/** Release the upgrade's settings lock. */
+	protected function release_settings_lock( $token ) {
+		SettingsLock::release( 'wpdfv_settings', $token );
+	}
+
+	/** Run migrations after refreshing their inputs under the settings lock. */
+	private function process_locked_upgrades() {
 		$did_upgrade = false;
 		$version     = preg_replace( '/[^0-9.].*/', '', get_option( 'wpdfv_version' ) );
 
@@ -75,8 +105,11 @@ class Upgrades {
 		}
 
 		if ( $did_upgrade || version_compare( $version, WPDFV_VERSION, '<' ) ) {
+			if ( ! update_option( 'wpdfv_version', WPDFV_VERSION, false ) && get_option( 'wpdfv_version' ) !== WPDFV_VERSION ) {
+				update_option( 'wpdfv_upgrade_error', 'Could not save the Reader Mode upgrade version.', false );
+				return;
+			}
 			delete_option( 'wpdfv_upgrade_error' );
-			update_option( 'wpdfv_version', WPDFV_VERSION, false );
 		}
 	}
 
@@ -100,7 +133,7 @@ class Upgrades {
 		?>
 		<div class="notice notice-error">
 			<p>
-				<?php esc_html_e( 'WP Distraction Free View could not complete its Reader Mode settings upgrade. Existing settings were left unchanged.', 'wp-distraction-free-view' ); ?>
+				<?php esc_html_e( 'WP Distraction Free View could not complete its Reader Mode settings upgrade. The upgrade will be retried.', 'wp-distraction-free-view' ); ?>
 			</p>
 		</div>
 		<?php
@@ -130,7 +163,7 @@ class Upgrades {
 		$settings['button_text']      = $read_mode_btn_text;
 
 		// Update admin settings.
-		update_option( 'wpdfv_settings', $settings, false );
+		$this->save_upgrade_settings( $settings );
 	}
 
 	/**
@@ -173,6 +206,18 @@ class Upgrades {
 		$settings           = array_merge( Reader::get_default_settings(), $settings );
 		$settings           = Reader::sanitize_settings_data( $settings, $allowed_post_types );
 
-		update_option( 'wpdfv_settings', $settings, false );
+		$this->save_upgrade_settings( $settings );
+	}
+
+	/**
+	 * Save a migration step, leaving the version checkpoint intact on failure.
+	 *
+	 * @param array $settings Migrated settings.
+	 * @return void
+	 */
+	private function save_upgrade_settings( array $settings ) {
+		if ( ! update_option( 'wpdfv_settings', $settings, false ) && get_option( 'wpdfv_settings', [] ) !== $settings ) {
+			throw new \RuntimeException( 'Could not save Reader Mode settings.' );
+		}
 	}
 }

@@ -233,8 +233,8 @@ class Actions {
 			'defaultReaderTheme'        => $settings['default_reader_theme'],
 			'defaultContentWidth'       => $settings['default_content_width'],
 			'defaultFontSize'           => $settings['default_font_size'],
-			'preferencesStorageKey'     => Reader::PREFERENCES_STORAGE_KEY,
-			'positionsStorageKey'       => Reader::POSITIONS_STORAGE_KEY,
+			'preferencesStorageKey'     => Reader::PREFERENCES_STORAGE_KEY . ( is_multisite() ? '_' . get_current_blog_id() : '' ),
+			'positionsStorageKey'       => Reader::POSITIONS_STORAGE_KEY . ( is_multisite() ? '_' . get_current_blog_id() : '' ),
 			'readerModeQueryParam'      => Reader::QUERY_PARAM,
 		];
 	}

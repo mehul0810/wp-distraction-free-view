@@ -28,7 +28,7 @@ Under **Configure**, use **Appearance** for defaults, **Reading tools** for opti
 
 ## Requirements
 
-- WordPress 6.0 or later, tested up to 7.2 (initially verified with 7.2-RC3)
+- WordPress 6.0 or later, tested up to 7.2
 - PHP 8.2 or later
 
 For development, use Node.js 26.13.1 LTS, its bundled npm 11.20.0, and Composer 2. The Node version is pinned in `.nvmrc` and `.node-version`.
@@ -87,8 +87,8 @@ The integration suite is intentionally separate from `composer test`. It boots r
 
 CI runs the plugin's unit tests on PHP 8.2 through 8.6. The compatibility jobs
 install and activate the plugin on each WordPress release line from 6.0 through
-7.2 and run the single-site integration suite. They use the latest patch on
-each line and a pinned 7.2 release candidate until a stable 7.2 is available.
+7.2 and run the single-site integration suite. They require a stable release on
+each line and select the latest available patch.
 The PHP pairings follow WordPress core compatibility, with separate coverage
 for the plugin's declared WordPress 6.0/PHP 8.2 minimum and for PHP 8.6 on
 WordPress 7.2. CI also runs the multisite suite on the current stable release.
@@ -97,9 +97,9 @@ WordPress 7.2. CI also runs the multisite suite on the current stable release.
 
 Prepare milestone work on `release/<version>` and open its release PR into `main`. Validate the exact candidate and production package before requesting owner approval. After approval, merge the release PR, verify version metadata on the resulting `main` commit, and create the stable tag from that commit. Publishing the GitHub release triggers deployment to WordPress.org.
 
-The WordPress.org release workflow generates `wp-distraction-free-view.zip` through the 10up deploy action and uploads that ZIP to the matching GitHub release. Uploads use `gh release upload --clobber`, so rerunning a release or prerelease workflow replaces the existing ZIP asset instead of failing when the asset name already exists.
+Stable releases export the matching WordPress.org SVN tag at a fixed revision. The workflow checks the plugin header, runtime constant, stable tag and archived file contents before replacing the GitHub asset. Re-running a workflow from an older tag uses that tag’s workflow definition. To prepare an archive for one of those releases, run the current `.github/scripts/package-svn-tag.sh` with the plugin SVN URL, numeric version and a new local ZIP path. Uploading it requires release approval.
 
-CI also builds the production package from `.distignore`, validates the package shape, and runs Plugin Check against the generated package directory rather than the raw source checkout.
+CI builds the production ZIP using `.distignore`, checks its contents, and runs Plugin Check. A disposable WordPress 7.2 installation upgrades from the published 1.9.0 ZIP to the candidate ZIP. A signed-out browser then checks article loading, keyboard close, focus restoration and persistence of the selected theme.
 
 ## Modal Templates
 

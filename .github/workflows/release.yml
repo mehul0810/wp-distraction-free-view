@@ -15,6 +15,11 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v6
 
+      - name: Check stable release metadata
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: python3 .github/scripts/release-archive.py "$RELEASE_TAG" .
+
       - name: Install composer dependencies
         uses: php-actions/composer@v2
         with:
@@ -29,17 +34,25 @@ jobs:
         run: |
           npm ci
           npm run build
+      - name: Install Subversion
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y --no-install-recommends subversion
+
       - name: WordPress Plugin Deploy
-        id: deploy
         uses: 10up/action-wordpress-plugin-deploy@54bd289b8525fd23a5c365ec369185f2966529c2 # v2.3.0
-        with:
-          generate-zip: true
         env:
           SVN_USERNAME: ${{ secrets.SVN_USERNAME }}
           SVN_PASSWORD: ${{ secrets.SVN_PASSWORD }}
           SLUG: wp-distraction-free-view
 
-      - name: Upload release asset idempotently
+      - name: Archive the published SVN tag
+        env:
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: bash .github/scripts/package-svn-tag.sh https://plugins.svn.wordpress.org/wp-distraction-free-view "$RELEASE_TAG" "$RUNNER_TEMP/wp-distraction-free-view.zip"
+
+      - name: Upload verified release asset
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload "${{ github.event.release.tag_name }}" "${{ github.workspace }}/wp-distraction-free-view.zip#${{ github.event.repository.name }}.zip" --clobber
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$RELEASE_TAG" "$RUNNER_TEMP/wp-distraction-free-view.zip" --clobber

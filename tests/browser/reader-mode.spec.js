@@ -259,9 +259,7 @@ test.describe( 'Reader Mode smoke', () => {
 				width: 'wide',
 				lineHeight: 'spacious',
 				paragraphSpacing: 'relaxed',
-				showMedia: true,
-				showEmbeds: true,
-				showComments: true,
+				version: 2,
 			} );
 
 		await page.reload();

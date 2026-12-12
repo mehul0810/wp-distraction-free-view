@@ -628,7 +628,7 @@ class Reader {
 	public static function calculate_reading_time( $content ) {
 		$content = strip_shortcodes( (string) $content );
 		$content = function_exists( 'strip_blocks' ) ? strip_blocks( $content ) : preg_replace( '/<!--\s+\/?wp:.*?-->/s', ' ', $content );
-		$content = wp_strip_all_tags( html_entity_decode( $content, ENT_QUOTES, get_bloginfo( 'charset' ) ) );
+		$content = Content::get_visible_text( $content );
 
 		return self::calculate_plain_text_reading_time( $content );
 	}

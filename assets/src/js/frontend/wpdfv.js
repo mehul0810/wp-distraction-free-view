@@ -24,12 +24,16 @@ const POSITION_MAX_AGE = 30 * 24 * 60 * 60 * 1000;
 const MIN_RESUME_SCROLL_TOP = 120;
 const CLEAR_PROGRESS_THRESHOLD = 3;
 const COMPLETE_PROGRESS_THRESHOLD = 98;
+const POSITION_SAVE_DELAY = 250;
 const FOCUSABLE_SELECTOR = [
 	'a[href]',
 	'button:not([disabled])',
 	'input:not([disabled])',
 	'select:not([disabled])',
 	'textarea:not([disabled])',
+	'iframe',
+	'audio[controls]',
+	'video[controls]',
 	'[tabindex]:not([tabindex="-1"])',
 ].join( ',' );
 const PREFERENCE_OPTIONS = {
@@ -379,7 +383,6 @@ const getDefaultPreferences = () => ( {
 } );
 
 const getStoredPreferences = () => {
-	const defaults = getDefaultPreferences();
 	const storageKey =
 		READER_CONFIG.preferencesStorageKey || DEFAULT_STORAGE_KEY;
 
@@ -387,35 +390,55 @@ const getStoredPreferences = () => {
 		const stored = window.localStorage.getItem( storageKey );
 
 		if ( ! stored ) {
-			return defaults;
+			return {};
 		}
 
 		const parsed = JSON.parse( stored );
+		if (
+			! parsed ||
+			typeof parsed !== 'object' ||
+			Array.isArray( parsed )
+		) {
+			return {};
+		}
 
-		return {
-			fontSize: normalizePreference(
-				'fontSize',
-				parsed.fontSize,
-				defaults.fontSize
-			),
-			theme: normalizePreference( 'theme', parsed.theme, defaults.theme ),
-			width: normalizePreference( 'width', parsed.width, defaults.width ),
-			lineHeight: normalizePreference(
-				'lineHeight',
-				parsed.lineHeight,
-				defaults.lineHeight
-			),
-			paragraphSpacing: normalizePreference(
-				'paragraphSpacing',
-				parsed.paragraphSpacing,
-				defaults.paragraphSpacing
-			),
-			showMedia: parsed.showMedia !== false,
-			showEmbeds: parsed.showEmbeds !== false,
-			showComments: parsed.showComments !== false,
+		// Older versions stored every default on page load. Preserve only values
+		// that differ from the original shipped defaults when ownership is unknown.
+		const legacyDefaults = {
+			fontSize: 'default',
+			theme: 'light',
+			width: 'default',
+			lineHeight: 'default',
+			paragraphSpacing: 'default',
+			showMedia: true,
+			showEmbeds: true,
+			showComments: true,
 		};
+		const overrides = {};
+		for ( const [ key, fallback ] of Object.entries( legacyDefaults ) ) {
+			if ( ! Object.prototype.hasOwnProperty.call( parsed, key ) ) {
+				continue;
+			}
+			if (
+				typeof fallback === 'boolean' &&
+				typeof parsed[ key ] !== 'boolean'
+			) {
+				continue;
+			}
+			const value =
+				typeof fallback === 'boolean'
+					? parsed[ key ]
+					: normalizePreference( key, parsed[ key ], null );
+			if ( value === null ) {
+				continue;
+			}
+			if ( parsed.version === 2 || value !== fallback ) {
+				overrides[ key ] = value;
+			}
+		}
+		return overrides;
 	} catch {
-		return defaults;
+		return {};
 	}
 };
 
@@ -549,6 +572,7 @@ const getFocusableElements = ( container ) =>
 			const style = ownerWindow?.getComputedStyle( element );
 
 			return (
+				element.tabIndex >= 0 &&
 				! element.hidden &&
 				! element.getAttribute( 'aria-hidden' ) &&
 				'none' !== style?.display &&
@@ -1124,7 +1148,13 @@ const ReaderApp = () => {
 	const [ progress, setProgress ] = useState( 0 );
 	const [ currentPostId, setCurrentPostId ] = useState( '' );
 	const [ resumePosition, setResumePosition ] = useState( null );
-	const [ preferences, setPreferences ] = useState( getStoredPreferences );
+	const pendingPositionRef = useRef( null );
+	const [ preferenceOverrides, setPreferenceOverrides ] =
+		useState( getStoredPreferences );
+	const preferences = useMemo(
+		() => ( { ...getDefaultPreferences(), ...preferenceOverrides } ),
+		[ preferenceOverrides ]
+	);
 	const effectiveContentPreferences = useMemo(
 		() => getEffectiveContentPreferences( preferences ),
 		[ preferences ]
@@ -1195,19 +1225,20 @@ const ReaderApp = () => {
 		[ preferences ]
 	);
 
-	useEffect( () => {
+	const savePreference = ( key, value ) => {
 		const storageKey =
 			READER_CONFIG.preferencesStorageKey || DEFAULT_STORAGE_KEY;
-
+		const next = { ...preferenceOverrides, [ key ]: value };
+		setPreferenceOverrides( next );
 		try {
 			window.localStorage.setItem(
 				storageKey,
-				JSON.stringify( preferences )
+				JSON.stringify( { ...next, version: 2 } )
 			);
 		} catch {
 			// localStorage may be unavailable in private browsing contexts.
 		}
-	}, [ preferences ] );
+	};
 
 	useEffect( () => {
 		if ( ! isOpen ) {
@@ -1300,6 +1331,18 @@ const ReaderApp = () => {
 			return undefined;
 		}
 
+		let saveTimer = null;
+		const flushPosition = () => {
+			window.clearTimeout( saveTimer );
+			saveTimer = null;
+			if ( pendingPositionRef.current ) {
+				saveReaderPosition(
+					currentPostId,
+					...pendingPositionRef.current
+				);
+				pendingPositionRef.current = null;
+			}
+		};
 		const updateProgress = ( shouldPersist = false ) => {
 			const scrollable =
 				scrollContainer.scrollHeight - scrollContainer.clientHeight;
@@ -1312,14 +1355,21 @@ const ReaderApp = () => {
 				Math.max( 0, nextProgress )
 			);
 
-			setProgress( normalizedProgress );
+			if ( isEnabled( 'readingProgressEnabled' ) ) {
+				setProgress( normalizedProgress );
+			}
 
-			if ( shouldPersist ) {
-				saveReaderPosition(
-					currentPostId,
+			if ( shouldPersist && isReaderResumeEnabled() && currentPostId ) {
+				pendingPositionRef.current = [
 					scrollContainer.scrollTop,
-					normalizedProgress
-				);
+					normalizedProgress,
+				];
+				if ( ! saveTimer ) {
+					saveTimer = window.setTimeout(
+						flushPosition,
+						POSITION_SAVE_DELAY
+					);
+				}
 			}
 		};
 
@@ -1331,10 +1381,13 @@ const ReaderApp = () => {
 			passive: true,
 		} );
 		window.addEventListener( 'resize', handleResize );
+		window.addEventListener( 'pagehide', flushPosition );
 
 		return () => {
+			flushPosition();
 			scrollContainer.removeEventListener( 'scroll', handleScroll );
 			window.removeEventListener( 'resize', handleResize );
+			window.removeEventListener( 'pagehide', flushPosition );
 		};
 	}, [ isOpen, content, currentPostId ] );
 
@@ -1426,10 +1479,10 @@ const ReaderApp = () => {
 	}, [ isOpen, isLoading, error, content, effectiveContentPreferences ] );
 
 	const updatePreference = ( key, value ) => {
-		setPreferences( ( current ) => ( {
-			...current,
-			[ key ]: normalizePreference( key, value, current[ key ] ),
-		} ) );
+		savePreference(
+			key,
+			normalizePreference( key, value, preferences[ key ] )
+		);
 	};
 
 	const stopReadAloud = useCallback( () => {
@@ -1637,12 +1690,16 @@ const ReaderApp = () => {
 
 		scrollContainer.scrollTo( {
 			top: resumePosition.scrollTop,
-			behavior: 'smooth',
+			behavior: window.matchMedia?.( '(prefers-reduced-motion: reduce)' )
+				.matches
+				? 'instant'
+				: 'smooth',
 		} );
 		setResumePosition( null );
 	};
 
 	const dismissResume = () => {
+		pendingPositionRef.current = null;
 		clearReaderPosition( currentPostId );
 		setResumePosition( null );
 	};
@@ -1741,7 +1798,13 @@ const ReaderApp = () => {
 
 		target.setAttribute( 'tabindex', '-1' );
 		target.focus( { preventScroll: true } );
-		target.scrollIntoView( { block: 'start', behavior: 'smooth' } );
+		target.scrollIntoView( {
+			block: 'start',
+			behavior: window.matchMedia?.( '(prefers-reduced-motion: reduce)' )
+				.matches
+				? 'instant'
+				: 'smooth',
+		} );
 	};
 
 	const showReadingTime =
@@ -1938,10 +2001,7 @@ const ReaderApp = () => {
 						<ContentPreferenceControls
 							preferences={ preferences }
 							onChange={ ( key, value ) =>
-								setPreferences( ( current ) => ( {
-									...current,
-									[ key ]: Boolean( value ),
-								} ) )
+								savePreference( key, Boolean( value ) )
 							}
 						/>
 					</aside>

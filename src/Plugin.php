@@ -131,7 +131,9 @@ final class Plugin {
 		$has_legacy_settings = false !== get_option( 'wpdfv_general', false );
 
 		if ( ! $has_settings && ! $has_legacy_settings ) {
-			update_option( 'wpdfv_settings', Includes\Reader::get_default_settings(), false );
+			$defaults = Includes\Reader::get_default_settings();
+			unset( $defaults['button_text'], $defaults['exit_button_text'] );
+			update_option( 'wpdfv_settings', $defaults, false );
 			update_option( 'wpdfv_version', WPDFV_VERSION, false );
 			return;
 		}
