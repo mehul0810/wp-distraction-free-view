@@ -154,6 +154,7 @@ jobs:
   production-package:
     name: Production package and Plugin Check
     runs-on: ubuntu-latest
+    services: *wordpress-services
 
     steps:
       - name: Checkout
@@ -164,7 +165,7 @@ jobs:
         with:
           php-version: '8.2'
           coverage: none
-          tools: composer:v2
+          tools: composer:v2, wp-cli:2.12.0
 
       - name: Validate Composer
         run: composer validate --strict
@@ -193,6 +194,23 @@ jobs:
 
       - name: Validate production package shape
         run: bash .github/scripts/check-production-package.sh build/wp-distraction-free-view
+
+      - name: Test historical release retries on local SVN
+        run: bash .github/scripts/test-release-retry.sh build/wp-distraction-free-view
+
+      - name: Test an installed ZIP upgrade on WordPress 7.2
+        run: |
+          core="$RUNNER_TEMP/package-wordpress"
+          wp core download --version=7.2 --path="$core"
+          wp core verify-checksums --version=7.2 --path="$core"
+          wp config create --path="$core" --dbname=wordpress_test --dbuser=root --dbpass=root --dbhost=127.0.0.1
+          wp core install --path="$core" --url=http://127.0.0.1:8889 --title=Reader --admin_user=reader --admin_email=reader@example.test --skip-email >/dev/null
+          wp option update home http://127.0.0.1:8889 --path="$core"
+          wp option update siteurl http://127.0.0.1:8889 --path="$core"
+          curl -fsSL --retry 3 https://downloads.wordpress.org/plugin/wp-distraction-free-view.1.9.0.zip -o "$RUNNER_TEMP/previous.zip"
+          echo "dbf89b0c37b03baaa5de37fb0131a8146cde9c9b82120e5a66a24c0a6b04c55d  $RUNNER_TEMP/previous.zip" | sha256sum --check
+          npx playwright install --with-deps chromium
+          bash .github/scripts/test-installed-zip.sh "$core" "$GITHUB_WORKSPACE/wp-distraction-free-view.zip" "$RUNNER_TEMP/previous.zip"
 
       - name: Run Plugin Check against production package
         uses: wordpress/plugin-check-action@v1
