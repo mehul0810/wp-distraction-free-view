@@ -373,6 +373,70 @@ test.describe( 'Reader behavior with WordPress scripts', () => {
 		expect( saved.entries[ 11 ].scrollTop ).toBe( 700 );
 	} );
 
+	for ( const flush of [ 'timer', 'close' ] ) {
+		test( `starting over discards the pending position on ${ flush }`, async ( {
+			page,
+		} ) => {
+			await openFixture( page, '<p>Article</p>', {
+				readerResumeEnabled: true,
+				skipOpening: true,
+			} );
+			await page.evaluate( () =>
+				localStorage.setItem(
+					'wpdfv_reader_positions',
+					JSON.stringify( {
+						entries: {
+							11: {
+								scrollTop: 450,
+								progress: 30,
+								updatedAt: Date.now(),
+							},
+						},
+					} )
+				)
+			);
+			const open = page.getByRole( 'button', {
+				name: 'Open',
+				exact: true,
+			} );
+			await open.click();
+			const startOver = page.getByRole( 'button', {
+				name: 'Start over',
+			} );
+			await expect( startOver ).toBeVisible();
+			await page.clock.install();
+			await startOver.evaluate( ( button ) => {
+				const area = button.closest( '.components-modal__content' );
+				Object.defineProperties( area, {
+					scrollTop: { value: 600 },
+					clientHeight: { value: 500 },
+					scrollHeight: { value: 2000 },
+				} );
+				area.dispatchEvent( new Event( 'scroll' ) );
+				button.click();
+			} );
+			if ( flush === 'timer' ) await page.clock.fastForward( 1000 );
+			await page.keyboard.press( 'Escape' );
+			await expect( page.getByRole( 'dialog' ) ).toBeHidden();
+			await open.click();
+			await expect(
+				page
+					.getByRole( 'dialog' )
+					.getByText( 'Article', { exact: true } )
+					.last()
+			).toBeVisible();
+			expect(
+				await page.evaluate(
+					() =>
+						JSON.parse(
+							localStorage.getItem( 'wpdfv_reader_positions' )
+						).entries[ '11' ]
+				)
+			).toBeUndefined();
+			await expect( startOver ).toHaveCount( 0 );
+		} );
+	}
+
 	test( 'honors reduced motion when resuming a saved position', async ( {
 		page,
 	} ) => {

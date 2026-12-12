@@ -1148,6 +1148,7 @@ const ReaderApp = () => {
 	const [ progress, setProgress ] = useState( 0 );
 	const [ currentPostId, setCurrentPostId ] = useState( '' );
 	const [ resumePosition, setResumePosition ] = useState( null );
+	const pendingPositionRef = useRef( null );
 	const [ preferenceOverrides, setPreferenceOverrides ] =
 		useState( getStoredPreferences );
 	const preferences = useMemo(
@@ -1331,13 +1332,15 @@ const ReaderApp = () => {
 		}
 
 		let saveTimer = null;
-		let pendingPosition = null;
 		const flushPosition = () => {
 			window.clearTimeout( saveTimer );
 			saveTimer = null;
-			if ( pendingPosition ) {
-				saveReaderPosition( currentPostId, ...pendingPosition );
-				pendingPosition = null;
+			if ( pendingPositionRef.current ) {
+				saveReaderPosition(
+					currentPostId,
+					...pendingPositionRef.current
+				);
+				pendingPositionRef.current = null;
 			}
 		};
 		const updateProgress = ( shouldPersist = false ) => {
@@ -1357,7 +1360,7 @@ const ReaderApp = () => {
 			}
 
 			if ( shouldPersist && isReaderResumeEnabled() && currentPostId ) {
-				pendingPosition = [
+				pendingPositionRef.current = [
 					scrollContainer.scrollTop,
 					normalizedProgress,
 				];
@@ -1696,6 +1699,7 @@ const ReaderApp = () => {
 	};
 
 	const dismissResume = () => {
+		pendingPositionRef.current = null;
 		clearReaderPosition( currentPostId );
 		setResumePosition( null );
 	};
