@@ -93,6 +93,10 @@ If a shortcode, video, or other embed looks different in Reader Mode, use these 
 
 Do not paste private embed keys, tokens, or account identifiers into public support threads.
 
+## Uninstalling and reinstalling
+
+Deleting the plugin resets its site settings. Reader Mode availability and template choices saved on individual posts stay with those posts and apply again after reinstallation.
+
 ## Support Boundaries
 
 Use the [WordPress.org support forum](https://wordpress.org/support/plugin/wp-distraction-free-view/) for user support, setup questions, and compatibility reports.
