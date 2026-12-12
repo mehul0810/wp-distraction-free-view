@@ -13,6 +13,7 @@ use WP_REST_Server;
 use WPDFV\Admin\ContentSettings;
 use WPDFV\Admin\Upgrades;
 use WPDFV\Includes\Abilities;
+use WPDFV\Includes\Actions;
 use WPDFV\Includes\DiscoveryMetadata;
 use WPDFV\Includes\Reader;
 use WPDFV\Includes\Templates;
@@ -254,9 +255,10 @@ class ReaderIntegrationTest extends TestCase {
 			$this->assertFalse( wp_script_is( 'wpdfv-core', 'enqueued' ) );
 			$this->assertStringNotContainsString( 'wpdfv-reader-toggle', apply_filters( 'the_content', $post->post_content ) );
 
-			$wp_query->is_archive     = false;
-			$wp_query->is_singular    = true;
-			$wp_query->queried_object = $post;
+			$wp_query->is_archive        = false;
+			$wp_query->is_singular       = true;
+			$wp_query->queried_object    = $post;
+			$wp_query->queried_object_id = $post->ID;
 			do_action( 'wp_enqueue_scripts' );
 			$this->assertTrue( wp_script_is( 'wpdfv-core', 'enqueued' ) );
 			$this->assertStringContainsString( 'wpdfv-reader-toggle', apply_filters( 'the_content', $post->post_content ) );
@@ -277,6 +279,19 @@ class ReaderIntegrationTest extends TestCase {
 		$this->assertSame( 200, $response->get_status() );
 		$this->assertStringContainsString( 'Ready Next line code <div>literal</div>', $data['text'] );
 		$this->assertStringContainsString( '&lt;div&gt;literal&lt;/div&gt;', $data['html'] );
+	}
+
+	/** Both Reader Mode endpoints count visible paragraphs and escaped code alike. */
+	public function test_interactive_and_structured_reading_times_match() {
+		foreach ( [ str_repeat( '<p>word</p>', 210 ), '<p>' . str_repeat( '&lt;sample&gt; ', 210 ) . '</p>' ] as $content ) {
+			$post_id     = $this->create_post( [ 'post_content' => $content ] );
+			$interactive = $this->dispatch_content_request( $post_id );
+			$structured  = $this->dispatch_structured_content_request( $post_id );
+			$this->assertSame( 200, $interactive->get_status() );
+			$this->assertSame( 200, $structured->get_status() );
+			$this->assertSame( 2, $interactive->get_data()['readingTime']['minutes'] );
+			$this->assertSame( $interactive->get_data()['readingTime'], $structured->get_data()['readingTime'] );
+		}
 	}
 
 	/**
@@ -720,7 +735,10 @@ class ReaderIntegrationTest extends TestCase {
 		( new Plugin() )->activate();
 
 		$this->assertSame( WPDFV_VERSION, get_option( 'wpdfv_version' ) );
-		$this->assertSame( Reader::get_default_settings(), get_option( 'wpdfv_settings' ) );
+		$defaults = Reader::get_default_settings();
+		$this->assertSame( $defaults, Reader::get_settings() );
+		unset( $defaults['button_text'], $defaults['exit_button_text'] );
+		$this->assertSame( $defaults, get_option( 'wpdfv_settings' ) );
 	}
 
 	/**
@@ -775,8 +793,34 @@ class ReaderIntegrationTest extends TestCase {
 
 		switch_to_blog( $site_id );
 		$this->assertSame( WPDFV_VERSION, get_option( 'wpdfv_version' ) );
-		$this->assertSame( Reader::get_default_settings(), get_option( 'wpdfv_settings' ) );
+		$defaults = Reader::get_default_settings();
+		$this->assertSame( $defaults, Reader::get_settings() );
+		unset( $defaults['button_text'], $defaults['exit_button_text'] );
+		$this->assertSame( $defaults, get_option( 'wpdfv_settings' ) );
 		restore_current_blog();
+	}
+
+	/** Verify site-local browser state on a shared origin. */
+	public function test_browser_storage_keys_are_scoped_to_the_site_on_multisite() {
+		if ( ! is_multisite() ) {
+			$this->markTestSkipped( 'Multisite is required.' );
+		}
+
+		$site_ids = [ $this->create_site(), $this->create_site() ];
+		$method   = new \ReflectionMethod( Actions::class, 'get_frontend_settings' );
+		$settings = [];
+
+		foreach ( $site_ids as $site_id ) {
+			switch_to_blog( $site_id );
+			try {
+				$settings[] = $method->invoke( null );
+			} finally {
+				restore_current_blog();
+			}
+		}
+
+		$this->assertNotSame( $settings[0]['preferencesStorageKey'], $settings[1]['preferencesStorageKey'] );
+		$this->assertNotSame( $settings[0]['positionsStorageKey'], $settings[1]['positionsStorageKey'] );
 	}
 
 	/**

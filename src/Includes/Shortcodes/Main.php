@@ -145,7 +145,7 @@ class Main {
 		}
 
 		$prepared = Reader::prepare_rendered_content( Templates::render_modal_content( $post ), $post );
-		$minutes  = Reader::calculate_reading_time( $prepared['content'] );
+		$minutes  = Reader::calculate_plain_text_reading_time( Content::get_visible_text( $prepared['content'] ) );
 
 		return rest_ensure_response(
 			[

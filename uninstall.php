@@ -34,6 +34,7 @@ function wpdfv_uninstall_delete_options() {
 	delete_option( 'wpdfv_settings_btn_icon_fontsize' );
 	delete_option( 'wpdfv_settings_btn_padding' );
 	delete_option( 'wpdfv_settings' );
+	delete_option( 'wpdfv_settings_lock' );
 	delete_option( 'wpdfv_general' );
 	delete_option( 'wpdfv_version' );
 	delete_option( 'wpdfv_upgrade_error' );

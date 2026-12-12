@@ -9,7 +9,7 @@ namespace WPDFV\Tests;
 
 use PHPUnit\Framework\TestCase;
 use WPDFV\Admin\ContentSettings;
-use WPDFV\Admin\Upgrades;
+use WPDFV\Tests\TestableUpgrades as Upgrades;
 use WPDFV\Includes\Actions;
 use WPDFV\Includes\Blocks;
 use WPDFV\Includes\Helpers;

@@ -53,6 +53,10 @@ class Filters {
 			return $content;
 		}
 
+		if ( (int) get_queried_object_id() !== (int) $post->ID ) {
+			return $content;
+		}
+
 		$new_content    = '';
 		$display_btn_at = Helpers::display_location();
 		$button_html    = Helpers::display_read_mode_button( $post->ID );

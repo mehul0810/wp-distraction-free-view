@@ -59,6 +59,7 @@ test( 'keeps edits made while a settings save is pending', async ( {
 	}
 	await page.evaluate( () => {
 		window.pendingSettingsSaves = [];
+		window.fixtureSavedSettings = null;
 		window.wpdfvAdminSettings = { codeEditor: {} };
 		window.wp.codeEditor = {
 			initialize( textarea ) {
@@ -104,20 +105,26 @@ test( 'keeps edits made while a settings save is pending', async ( {
 				return new Promise( ( resolve ) => {
 					window.pendingSettingsSaves.push( {
 						data: request.data,
-						resolve: () =>
+						resolve: () => {
+							const changes = { ...request.data };
+							delete changes._wpdfv_original;
+							window.fixtureSavedSettings = {
+								...window.fixtureSavedSettings,
+								...changes,
+								exit_button_text: 'Normalized close',
+							};
+							if ( 'custom_css' in changes ) {
+								window.fixtureSavedSettings.custom_css = changes.custom_css.trim();
+							}
 							resolve( {
 								...response,
-								settings: {
-									...request.data,
-									exit_button_text: 'Normalized close',
-									custom_css: (
-										request.data.custom_css || ''
-									).trim(),
-								},
-							} ),
+								settings: window.fixtureSavedSettings,
+							} );
+						},
 					} );
 				} );
 			}
+			window.fixtureSavedSettings = response.settings;
 			return Promise.resolve( response );
 		};
 	} );

@@ -92,6 +92,8 @@ const SettingsApp = () => {
 	const adminNoticesRef = useRef( null );
 	const [ isDirty, setIsDirty ] = useState( false );
 	const settingVersionsRef = useRef( {} );
+	const savedVersionsRef = useRef( {} );
+	const savedSettingsRef = useRef( {} );
 	const tabs = [
 		{
 			name: 'about',
@@ -116,6 +118,11 @@ const SettingsApp = () => {
 							currentVersions[ key ] !== submittedVersions[ key ]
 					)
 				: [];
+			savedVersionsRef.current = submittedVersions || {};
+			savedSettingsRef.current = { ...response.settings };
+			if ( ! submittedVersions ) {
+				settingVersionsRef.current = {};
+			}
 
 			setSettings( ( current ) => {
 				const next = { ...response.settings };
@@ -234,13 +241,24 @@ const SettingsApp = () => {
 
 	const saveSettings = () => {
 		const submittedVersions = { ...settingVersionsRef.current };
+		const changes = {};
+		const original = {};
+		Object.keys( submittedVersions ).forEach( ( key ) => {
+			if (
+				submittedVersions[ key ] !== savedVersionsRef.current[ key ]
+			) {
+				changes[ key ] = settings[ key ];
+				original[ key ] = savedSettingsRef.current[ key ];
+			}
+		} );
+		changes._wpdfv_original = original;
 		setIsSaving( true );
 		setNotice( null );
 
 		apiFetch( {
 			path: SETTINGS_PATH,
 			method: 'POST',
-			data: settings,
+			data: changes,
 		} )
 			.then( ( response ) => {
 				const hasNewerEdits = Object.keys(
@@ -261,13 +279,25 @@ const SettingsApp = () => {
 						: __( 'Settings saved.', 'wp-distraction-free-view' ),
 				} );
 			} )
-			.catch( () => {
+			.catch( ( error ) => {
+				let message = __(
+					'Settings could not be saved.',
+					'wp-distraction-free-view'
+				);
+				if ( error?.code === 'wpdfv_settings_busy' ) {
+					message = __(
+						'Another settings save is in progress. Please try again.',
+						'wp-distraction-free-view'
+					);
+				} else if ( error?.code === 'wpdfv_settings_conflict' ) {
+					message = __(
+						'Settings changed in another session. Reload the page before saving.',
+						'wp-distraction-free-view'
+					);
+				}
 				setNotice( {
 					status: 'error',
-					message: __(
-						'Settings could not be saved.',
-						'wp-distraction-free-view'
-					),
+					message,
 				} );
 			} )
 			.finally( () => setIsSaving( false ) );
