@@ -195,6 +195,11 @@ jobs:
       - name: Validate production package shape
         run: bash .github/scripts/check-production-package.sh build/wp-distraction-free-view
 
+      - name: Install Subversion
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y --no-install-recommends subversion
+
       - name: Test historical release retries on local SVN
         run: bash .github/scripts/test-release-retry.sh build/wp-distraction-free-view
 
