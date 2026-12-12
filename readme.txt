@@ -9,23 +9,27 @@ Stable tag: 1.9.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Give visitors a distraction-free way to read posts and pages, with adjustable text size, reading width, and light, dark, or sepia themes.
+Add a Reader Mode button to WordPress posts and pages so visitors can read without sidebars or menus and choose their own text size and theme.
 
 == Description ==
 
-Give visitors a **Read in Reader Mode** button that opens the article over the current page. They can read without the theme’s navigation or sidebar, then close the reader to return to the page.
+Give visitors a quieter way to read your articles and guides. A **Read in Reader Mode** button opens the article over the current page, away from menus and sidebars. Readers can enlarge the text, choose a light, dark, or sepia theme, and close the reader to return to the page.
 
-Visitors can choose a light, dark, or sepia theme, adjust text size and reading width, and show or hide media, embeds, and comments when those controls are available. They can also print the article or read in fullscreen.
+**Try it on one post.** After activation, edit a post and add the **Reader Mode Toggle** block where you want the button. Update the post and open it on your site to try the reader. If you use the classic editor, put `[wpdfv]` on its own line.
 
-Under **Settings > Reader Mode > Configure > Reading tools**, you can show reading progress and estimated reading time, add a table of contents for articles with two or more headings, or let visitors resume an article where they left off. You can also enable read-aloud for browsers that have a local voice matching the article’s language.
+**Show the button across your site.** New installations use manual placement for posts and pages. To add the button automatically, open **Settings > Reader Mode > Configure > General**, choose the content types and button position, and save. You can override availability or choose a reader template for an individual post or page in the editor.
 
-On a new installation, Reader Mode is enabled for posts and pages. Add the **Reader Mode Toggle** block or the `[wpdfv]` shortcode wherever you want a button. For automatic placement or other public post types, go to **Settings > Reader Mode > Configure > General**. In the editor, you can turn Reader Mode on or off for one post or page and choose its reader template.
+**For longer reads**, you can offer a table of contents for articles with two or more headings, reading progress, estimated reading time, or the option to resume an unfinished article. Find these under **Configure > Reading tools**, along with read-aloud for browsers that have a local voice matching the article’s language.
+
+Visitors can also adjust the reading width, print an article, read in fullscreen, or hide media, embeds, and comments when you offer those controls.
 
 == Installation ==
 
 1. Install and activate **WP Distraction Free View** from **Plugins > Add Plugin**.
 2. Edit a post or page. Add the **Reader Mode Toggle** block or place `[wpdfv]` in a **Shortcode** block. Update or publish the post or page.
 3. Open the published page and select **Read in Reader Mode**. Close the reader to return to the page.
+
+Want to preview an article before editing it? Under **Settings > Reader Mode > About**, select **Try it on one post**. Choose an article and select **Open Reader Mode**. The preview opens in a new tab.
 
 To add the button automatically, open **Settings > Reader Mode > Configure > General**. Under **Toggle placement**, choose **Before content**, **After content**, or **Floating button**, then select **Save settings**. Visit an individual post of a selected content type to see the button.
 
@@ -39,7 +43,7 @@ If the button is missing on just one post or page, edit it and open **Reader Mod
 
 = Can I open Reader Mode with a link? =
 
-Yes. Open Reader Mode on an enabled post or page and use **Copy Reader Mode link** in the toolbar. You can also add `?reader-mode=1` to a permalink, or `&reader-mode=1` if the URL already has a query string.
+Yes. Open Reader Mode on an enabled post or page and use **Copy Reader Mode link** in the toolbar. On a phone, open **More** to find it. You can also add `?reader-mode=1` to a permalink, or `&reader-mode=1` if the URL already has a query string.
 
 = Where are visitor preferences saved? =
 
@@ -55,9 +59,9 @@ See the [setup and troubleshooting guide](https://github.com/mehul0810/wp-distra
 
 == Screenshots ==
 
-1. Choose which content types offer Reader Mode and where the button appears under Configure > General.
-2. The Read in Reader Mode button on a published article, placed with the shortcode.
-3. The same article in the sepia reader theme, with reading time, reader settings, link, print, and fullscreen controls in the toolbar.
+1. The same article on the site and in Reader Mode. The reader keeps the text in view and leaves out the site navigation and sidebar.
+2. A reader adjusts the appearance of the article on a phone.
+3. Choose which content types offer Reader Mode and where the button appears under Configure > General.
 
 == Changelog ==
 

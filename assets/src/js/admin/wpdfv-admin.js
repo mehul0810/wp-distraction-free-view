@@ -24,6 +24,7 @@ import { __, sprintf } from '@wordpress/i18n';
 import { Path, SVG } from '@wordpress/primitives';
 
 const SETTINGS_PATH = '/wp-distraction-free-view/v1/settings';
+const PREVIEW_POSTS_PATH = '/wp-distraction-free-view/v1/preview-posts';
 const PLUGIN_ACTION_PATH = '/wp-distraction-free-view/v1/plugins';
 const DOCUMENTATION_URL =
 	'https://github.com/mehul0810/wp-distraction-free-view#readme';
@@ -386,6 +387,16 @@ const SettingsApp = () => {
 				fontSizes={ fontSizes }
 				selectedPostTypes={ selectedPostTypes }
 				onConfigure={ () => setActiveTab( 'configure' ) }
+				onConfigureGeneral={ () => {
+					const url = new URL( window.location.href );
+					url.searchParams.set( 'wpdfv_section', 'general' );
+					window.history.replaceState(
+						window.history.state,
+						'',
+						url
+					);
+					setActiveTab( 'configure' );
+				} }
 			/>
 		);
 	};
@@ -1510,6 +1521,199 @@ const CustomCssControl = ( { value, codeEditorSettings, onChange } ) => {
 	);
 };
 
+const TryReaderPanel = ( { onConfigureGeneral } ) => {
+	const [ search, setSearch ] = useState( '' );
+	const [ submittedSearch, setSubmittedSearch ] = useState( '' );
+	const [ page, setPage ] = useState( 1 );
+	const [ retry, setRetry ] = useState( 0 );
+	const [ state, setState ] = useState( { loading: true, posts: [] } );
+	const [ selectedId, setSelectedId ] = useState( '' );
+
+	useEffect( () => {
+		let active = true;
+		const params = new URLSearchParams( { search: submittedSearch, page } );
+		setState( { loading: true, posts: [] } );
+		setSelectedId( '' );
+		apiFetch( { path: `${ PREVIEW_POSTS_PATH }?${ params }` } )
+			.then( ( response ) => {
+				if ( active ) {
+					setState( { ...response, loading: false } );
+					setSelectedId( String( response.posts[ 0 ]?.id || '' ) );
+				}
+			} )
+			.catch( () => {
+				if ( active ) {
+					setState( { posts: [], error: true, loading: false } );
+				}
+			} );
+		return () => {
+			active = false;
+		};
+	}, [ submittedSearch, page, retry ] );
+
+	const selected = state.posts.find(
+		( post ) => String( post.id ) === selectedId
+	);
+
+	return (
+		<section className="wpdfv-try-reader" id="wpdfv-try-reader">
+			<div>
+				<h3>
+					{ __( 'Try it on one post', 'wp-distraction-free-view' ) }
+				</h3>
+				<p>
+					{ __(
+						'Choose a published post or page to see how it looks in Reader Mode. Only content where Reader Mode is available is shown.',
+						'wp-distraction-free-view'
+					) }
+				</p>
+				<form
+					className="wpdfv-try-reader__search"
+					onSubmit={ ( event ) => {
+						event.preventDefault();
+						setPage( 1 );
+						setSubmittedSearch( search.trim() );
+					} }
+				>
+					<TextControl
+						label={ __(
+							'Search published content',
+							'wp-distraction-free-view'
+						) }
+						value={ search }
+						onChange={ setSearch }
+					/>
+					<Button variant="secondary" type="submit">
+						{ __( 'Search', 'wp-distraction-free-view' ) }
+					</Button>
+				</form>
+				{ state.loading && (
+					<p role="status">
+						{ __( 'Loading content…', 'wp-distraction-free-view' ) }
+					</p>
+				) }
+				{ state.error && (
+					<p role="alert">
+						{ __(
+							'Content could not be loaded.',
+							'wp-distraction-free-view'
+						) }{ ' ' }
+						<Button
+							variant="link"
+							onClick={ () => setRetry( retry + 1 ) }
+						>
+							{ __( 'Try again', 'wp-distraction-free-view' ) }
+						</Button>
+					</p>
+				) }
+				{ ! state.loading && ! state.error && ! state.posts.length && (
+					<p role="status">
+						{ __(
+							'No eligible published content was found on this page. Search for another title or check Reader Mode availability in Configure.',
+							'wp-distraction-free-view'
+						) }
+					</p>
+				) }
+				{ !! state.posts.length && (
+					<>
+						<SelectControl
+							label={ __(
+								'Published content',
+								'wp-distraction-free-view'
+							) }
+							value={ selectedId }
+							onChange={ setSelectedId }
+							options={ state.posts.map( ( post ) => ( {
+								label: post.title,
+								value: String( post.id ),
+							} ) ) }
+						/>
+						<div className="wpdfv-try-reader__actions">
+							<Button
+								variant="primary"
+								href={ selected?.url }
+								target="_blank"
+								rel="noopener noreferrer"
+							>
+								{ __(
+									'Open Reader Mode',
+									'wp-distraction-free-view'
+								) }
+							</Button>
+						</div>
+					</>
+				) }
+				{ ! state.loading &&
+					! state.error &&
+					( page > 1 || state.hasMore ) && (
+						<div className="wpdfv-try-reader__pages">
+							<Button
+								variant="link"
+								disabled={ page === 1 }
+								onClick={ () => setPage( page - 1 ) }
+							>
+								{ __( 'Previous', 'wp-distraction-free-view' ) }
+							</Button>
+							<span>
+								{ sprintf(
+									/* translators: %d: the page of search results. */
+									__( 'Page %d', 'wp-distraction-free-view' ),
+									page
+								) }
+							</span>
+							<Button
+								variant="link"
+								disabled={ ! state.hasMore }
+								onClick={ () => setPage( page + 1 ) }
+							>
+								{ __( 'Next', 'wp-distraction-free-view' ) }
+							</Button>
+						</div>
+					) }
+			</div>
+			<div className="wpdfv-try-reader__placement">
+				<h4>
+					{ __(
+						'Add the button for visitors',
+						'wp-distraction-free-view'
+					) }
+				</h4>
+				<p>
+					{ __(
+						'For one post, edit it and add the Reader Mode Toggle block. In the classic editor, use the [wpdfv] shortcode. Update the post to show the button.',
+						'wp-distraction-free-view'
+					) }
+				</p>
+				{ selected?.editUrl && (
+					<Button
+						variant="secondary"
+						href={ selected.editUrl }
+						target="_blank"
+						rel="noopener noreferrer"
+					>
+						{ __(
+							'Edit to add the button',
+							'wp-distraction-free-view'
+						) }
+					</Button>
+				) }
+				<p>
+					{ __(
+						'To show the button automatically, choose Before content, After content, or Floating button under Configure → General, then save.',
+						'wp-distraction-free-view'
+					) }
+				</p>
+				<Button variant="secondary" onClick={ onConfigureGeneral }>
+					{ __(
+						'Set up automatic placement',
+						'wp-distraction-free-view'
+					) }
+				</Button>
+			</div>
+		</section>
+	);
+};
+
 const AboutPanel = ( {
 	aboutInfo,
 	settings,
@@ -1518,6 +1722,7 @@ const AboutPanel = ( {
 	fontSizes,
 	selectedPostTypes,
 	onConfigure,
+	onConfigureGeneral,
 } ) => (
 	<div className="wpdfv-about">
 		<section className="wpdfv-about-hero">
@@ -1541,7 +1746,13 @@ const AboutPanel = ( {
 					) }
 				</p>
 				<div className="wpdfv-about-hero__actions">
-					<Button variant="primary" onClick={ onConfigure }>
+					<Button variant="primary" href="#wpdfv-try-reader">
+						{ __(
+							'Try it on one post',
+							'wp-distraction-free-view'
+						) }
+					</Button>
+					<Button variant="secondary" onClick={ onConfigure }>
 						{ __(
 							'Configure Reader Mode',
 							'wp-distraction-free-view'
@@ -1585,6 +1796,8 @@ const AboutPanel = ( {
 				</span>
 			</div>
 		</section>
+
+		<TryReaderPanel onConfigureGeneral={ onConfigureGeneral } />
 
 		<section
 			className="wpdfv-about-features"

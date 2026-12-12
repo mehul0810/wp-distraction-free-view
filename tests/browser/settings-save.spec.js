@@ -1,4 +1,5 @@
 const { expect, test } = require( '@playwright/test' );
+const fs = require( 'node:fs' );
 const path = require( 'node:path' );
 
 const coreScripts = process.env.WPDFV_WP_JS_DIR;
@@ -27,6 +28,7 @@ test( 'keeps edits made while a settings save is pending', async ( {
 		'vendor/lodash',
 		'vendor/moment',
 		'vendor/react',
+		'vendor/react-jsx-runtime',
 		'vendor/react-dom',
 		'dom-ready',
 		'hooks',
@@ -39,6 +41,7 @@ test( 'keeps edits made while a settings save is pending', async ( {
 		'is-shallow-equal',
 		'keycodes',
 		'priority-queue',
+		'private-apis',
 		'compose',
 		'date',
 		'primitives',
@@ -48,6 +51,12 @@ test( 'keeps edits made while a settings save is pending', async ( {
 		'warning',
 		'components',
 	] ) {
+		if (
+			[ 'private-apis', 'vendor/react-jsx-runtime' ].includes( name ) &&
+			! fs.existsSync( path.join( coreScripts, `${ name }.min.js` ) )
+		) {
+			continue;
+		}
 		await page.addScriptTag( {
 			path: path.join( coreScripts, `${ name }.min.js` ),
 		} );
@@ -84,6 +93,17 @@ test( 'keeps edits made while a settings save is pending', async ( {
 			},
 		};
 		window.wp.apiFetch = ( request ) => {
+			if ( request.path.startsWith( '/wp-distraction-free-view/v1/preview-posts' ) ) {
+				return Promise.resolve( {
+					posts: [ {
+						id: 42,
+						title: 'Sample article',
+						url: 'https://fixture.invalid/article/?reader-mode=1',
+						editUrl: 'https://fixture.invalid/wp-admin/post.php?post=42&action=edit',
+					} ],
+					hasMore: false,
+				} );
+			}
 			const response = {
 				settings: {
 					button_text: 'Original',
@@ -195,4 +215,16 @@ test( 'keeps edits made while a settings save is pending', async ( {
 		.getByRole( 'button', { name: 'General', exact: true } )
 		.click();
 	await expect( label ).toHaveValue( 'Third' );
+
+	await page.getByRole( 'button', { name: 'Advanced', exact: true } ).click();
+	await page.getByRole( 'tab', { name: 'About' } ).click();
+	await expect( page.getByRole( 'link', { name: 'Edit to add the button' } ) ).toHaveAttribute(
+		'href',
+		'https://fixture.invalid/wp-admin/post.php?post=42&action=edit'
+	);
+	await page.getByRole( 'button', { name: 'Set up automatic placement' } ).click();
+	await expect( page.getByRole( 'heading', { name: 'Reader Mode settings' } ) ).toBeVisible();
+	await expect( label ).toHaveValue( 'Third' );
+	await expect( page.getByText( 'Unsaved changes', { exact: true } ).first() ).toBeVisible();
+	await expect.poll( () => page.evaluate( () => window.pendingSettingsSaves.length ) ).toBe( 3 );
 } );

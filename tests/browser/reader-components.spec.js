@@ -9,7 +9,7 @@ async function openFixture( page, content, options = {} ) {
 		route.request().isNavigationRequest()
 			? route.fulfill( {
 					contentType: 'text/html',
-					body: '<button class="wpdfv-fullscreen-btn" data-post-id="11">Open</button>',
+					body: '<meta name="viewport" content="width=device-width, initial-scale=1"><button class="wpdfv-fullscreen-btn" data-post-id="11">Open</button>',
 				} )
 			: route.abort()
 	);
@@ -41,7 +41,7 @@ async function openFixture( page, content, options = {} ) {
 			window.wp.apiFetch = () =>
 				Promise.resolve( {
 					id: 11,
-					title: 'Article',
+					title: fixture.options.fixtureTitle || 'Article',
 					content: fixture.content,
 					permalink: 'https://fixture.invalid/article',
 					scripts: [],
@@ -50,6 +50,9 @@ async function openFixture( page, content, options = {} ) {
 		},
 		{ content, options }
 	);
+	await page.addStyleTag( {
+		path: path.resolve( __dirname, '../../assets/dist/wpdfv.css' ),
+	} );
 	await page.addScriptTag( {
 		path: path.resolve( __dirname, '../../assets/dist/js/wpdfv.js' ),
 	} );
@@ -66,6 +69,153 @@ test.describe( 'Reader behavior with WordPress scripts', () => {
 		! coreScripts,
 		'Set WPDFV_WP_JS_DIR to the WordPress wp-includes/js/dist directory.'
 	);
+
+	test( 'keeps mobile reader settings and actions accessible at narrow widths', async ( {
+		page,
+	} ) => {
+		await page.setViewportSize( { width: 320, height: 640 } );
+		await openFixture( page, '<p>Article</p>', {
+			loadStyles: true,
+			fixtureTitle: 'A field guide to a very long article title',
+		} );
+		await page.evaluate( () => {
+			Object.defineProperty( navigator, 'clipboard', {
+				configurable: true,
+				value: {
+					writeText: ( value ) => {
+						window.copiedLink = value;
+						return Promise.resolve();
+					},
+				},
+			} );
+		} );
+		const reader = page.getByRole( 'dialog' );
+		const settings = reader.getByRole( 'button', {
+			name: 'Text settings',
+		} );
+		const close = reader.getByRole( 'button', {
+			name: 'Close: Exit Reader Mode',
+		} );
+		const more = reader.locator( '.wpdfv-reader-mobile-actions summary' );
+		await expect( settings ).toBeVisible();
+		await expect( settings ).toContainText( 'Text settings' );
+		await expect( close ).toContainText( 'Close' );
+		for ( const control of [ settings, close ] ) {
+			const labelFits = await control
+				.locator( '.wpdfv-reader-button__text' )
+				.evaluate(
+					( element ) => element.scrollWidth <= element.clientWidth
+				);
+			expect( labelFits ).toBe( true );
+		}
+		await expect( more ).toBeVisible();
+		const header = await reader
+			.locator( '.components-modal__header' )
+			.boundingBox();
+		for ( const control of [ settings, close, more ] ) {
+			const box = await control.boundingBox();
+			expect( box.x ).toBeGreaterThanOrEqual( header.x );
+			expect( box.x + box.width ).toBeLessThanOrEqual(
+				header.x + header.width
+			);
+		}
+		await settings.click();
+		await reader
+			.getByRole( 'button', { name: 'Large', exact: true } )
+			.click();
+		await expect( reader ).toHaveClass( /wpdfv-reader-modal--font-large/ );
+		await reader
+			.getByRole( 'button', { name: 'Close reader settings' } )
+			.click();
+		await more.focus();
+		await page.keyboard.press( 'Enter' );
+		const copy = reader.getByRole( 'button', {
+			name: 'Copy Reader Mode link',
+		} );
+		await expect( copy ).toBeVisible();
+		await page.keyboard.press( 'Tab' );
+		await expect( copy ).toBeFocused();
+		await page.keyboard.press( 'Escape' );
+		await expect( more ).toBeFocused();
+		await expect( reader ).toBeVisible();
+		await more.click();
+		await copy.click();
+		await expect(
+			reader.getByText( 'Reader Mode link copied.' )
+		).toBeVisible();
+		expect( await page.evaluate( () => window.copiedLink ) ).toContain(
+			'reader-mode=1'
+		);
+		await expect( more ).toBeFocused();
+		await close.click();
+		await expect( reader ).toHaveCount( 0 );
+		await expect(
+			page.getByRole( 'button', { name: 'Open', exact: true } )
+		).toBeFocused();
+	} );
+
+	test( 'keeps the mobile action menu within the viewport in RTL', async ( {
+		page,
+	} ) => {
+		await page.setViewportSize( { width: 320, height: 640 } );
+		await openFixture( page, '<p>Article</p>', { loadStyles: true } );
+		await page
+			.locator( 'html' )
+			.evaluate( ( element ) => element.setAttribute( 'dir', 'rtl' ) );
+		const more = page.locator( '.wpdfv-reader-mobile-actions summary' );
+		await more.click();
+		const panel = page.locator( '.wpdfv-reader-mobile-actions__panel' );
+		await expect( panel ).toBeVisible();
+		const box = await panel.boundingBox();
+		expect( box.x ).toBeGreaterThanOrEqual( 0 );
+		expect( box.x + box.width ).toBeLessThanOrEqual( 320 );
+	} );
+
+	test.describe( 'touch navigation', () => {
+		test.use( {
+			hasTouch: true,
+			isMobile: true,
+			viewport: { width: 320, height: 640 },
+		} );
+
+		test( 'opens mobile actions and closes the reader by touch', async ( {
+			page,
+		}, testInfo ) => {
+			await openFixture( page, '<p>Article</p>', {
+				exitButtonText: 'Return to article',
+			} );
+			const reader = page.getByRole( 'dialog' );
+			const settings = reader.getByRole( 'button', {
+				name: 'Text settings',
+			} );
+			const close = reader.getByRole( 'button', {
+				name: 'Close: Return to article',
+			} );
+			const more = reader.locator(
+				'.wpdfv-reader-mobile-actions summary'
+			);
+			await expect( settings ).toBeVisible();
+			await more.tap();
+			await expect(
+				reader.getByRole( 'button', { name: 'Copy Reader Mode link' } )
+			).toBeVisible();
+			await page.screenshot( {
+				path: testInfo.outputPath( 'reader-touch.png' ),
+			} );
+			await settings.tap();
+			await expect(
+				reader.locator( '.wpdfv-reader-mobile-actions' )
+			).not.toHaveAttribute( 'open', '' );
+			await expect(
+				reader.getByRole( 'complementary', { name: 'Reader settings' } )
+			).toBeVisible();
+			await reader
+				.getByRole( 'button', { name: 'Close reader settings' } )
+				.tap();
+			await close.tap();
+			await expect( reader ).toHaveCount( 0 );
+		} );
+	} );
 
 	test( 'preserves protected media and avoids quadratic containment checks', async ( {
 		page,

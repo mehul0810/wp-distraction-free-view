@@ -28,6 +28,7 @@ const POSITION_SAVE_DELAY = 250;
 const FOCUSABLE_SELECTOR = [
 	'a[href]',
 	'button:not([disabled])',
+	'summary',
 	'input:not([disabled])',
 	'select:not([disabled])',
 	'textarea:not([disabled])',
@@ -675,7 +676,6 @@ const ReaderDialog = ( {
 	const dialogRef = useRef( null );
 	const contentRef = useRef( null );
 	const titleId = 'wpdfv-reader-modal-title';
-	const closeRef = useRef( null );
 	const previouslyFocusedRef = useRef( null );
 
 	useEffect( () => {
@@ -704,6 +704,14 @@ const ReaderDialog = ( {
 		const handleKeyDown = ( event ) => {
 			if ( 'Escape' === event.key ) {
 				event.preventDefault();
+				const menu = dialogRef.current?.querySelector(
+					'.wpdfv-reader-mobile-actions[open]'
+				);
+				if ( menu && menu.getClientRects().length > 0 ) {
+					menu.open = false;
+					menu.querySelector( 'summary' )?.focus();
+					return;
+				}
 				onRequestClose();
 				return;
 			}
@@ -742,10 +750,25 @@ const ReaderDialog = ( {
 			}
 		};
 
-		ownerDocument.addEventListener( 'keydown', handleKeyDown );
+		const handlePointerDown = ( event ) => {
+			const menu = dialogRef.current?.querySelector(
+				'.wpdfv-reader-mobile-actions[open]'
+			);
+			if ( menu && ! menu.contains( event.target ) ) {
+				menu.open = false;
+			}
+		};
 
-		return () =>
+		ownerDocument.addEventListener( 'keydown', handleKeyDown );
+		ownerDocument.addEventListener( 'pointerdown', handlePointerDown );
+
+		return () => {
 			ownerDocument.removeEventListener( 'keydown', handleKeyDown );
+			ownerDocument.removeEventListener(
+				'pointerdown',
+				handlePointerDown
+			);
+		};
 	}, [ onRequestClose ] );
 
 	return (
@@ -769,13 +792,28 @@ const ReaderDialog = ( {
 					</div>
 					{ headerActions }
 					<ReaderButton
-						ref={ closeRef }
 						variant="link"
 						icon={ closeIcon }
 						label={ closeButtonLabel }
 						showTooltip={ false }
+						className="wpdfv-reader-close-desktop"
 						onClick={ onRequestClose }
 					/>
+					<ReaderButton
+						variant="link"
+						icon={ closeIcon }
+						ariaLabel={ sprintf(
+							/* translators: %1$s: Close button text. %2$s: The site's configured exit label. */
+							__( '%1$s: %2$s', 'wp-distraction-free-view' ),
+							__( 'Close', 'wp-distraction-free-view' ),
+							closeButtonLabel
+						) }
+						showTooltip={ false }
+						className="wpdfv-reader-close wpdfv-reader-close-mobile has-icon"
+						onClick={ onRequestClose }
+					>
+						{ __( 'Close', 'wp-distraction-free-view' ) }
+					</ReaderButton>
 				</div>
 				<div
 					ref={ contentRef }
@@ -1137,6 +1175,7 @@ const ReaderApp = () => {
 	const [ isOpen, setIsOpen ] = useState( false );
 	const [ isLoading, setIsLoading ] = useState( false );
 	const [ isSettingsOpen, setIsSettingsOpen ] = useState( false );
+	const mobileActionsRef = useRef( null );
 	const [ isFullscreen, setIsFullscreen ] = useState( false );
 	const [ error, setError ] = useState( '' );
 	const [ title, setTitle ] = useState( '' );
@@ -1832,6 +1871,16 @@ const ReaderApp = () => {
 	const speechButtonLabel =
 		SPEECH_BUTTON_COPY[ speechStatus ]?.label ||
 		SPEECH_BUTTON_COPY.stopped.label;
+	const closeMobileActions = () => {
+		if ( mobileActionsRef.current ) {
+			mobileActionsRef.current.open = false;
+			mobileActionsRef.current.querySelector( 'summary' )?.focus();
+		}
+	};
+	const runMobileAction = ( action ) => {
+		action();
+		closeMobileActions();
+	};
 
 	return (
 		isOpen && (
@@ -1845,7 +1894,7 @@ const ReaderApp = () => {
 				headerActions={
 					<div className="wpdfv-reader-header-actions">
 						{ canReadAloud && (
-							<>
+							<div className="wpdfv-reader-desktop-speech">
 								<ReaderButton
 									label={ speechButtonLabel }
 									onClick={ toggleReadAloud }
@@ -1867,7 +1916,7 @@ const ReaderApp = () => {
 										) }
 									</ReaderButton>
 								) }
-							</>
+							</div>
 						) }
 						{ showReadingTime && (
 							<span className="wpdfv-reading-time wpdfv-reading-time--header">
@@ -1875,70 +1924,183 @@ const ReaderApp = () => {
 							</span>
 						) }
 						{ showPreferenceControls && (
-							<ReaderButton
-								variant="link"
-								icon={ settingsIcon }
-								label={ __(
-									'Reader settings',
-									'wp-distraction-free-view'
-								) }
-								showTooltip={ false }
-								aria-controls="wpdfv-reader-settings-panel"
-								aria-expanded={ isSettingsOpen }
-								onClick={ () =>
-									setIsSettingsOpen( ( value ) => ! value )
-								}
-							/>
+							<>
+								<ReaderButton
+									variant="link"
+									icon={ settingsIcon }
+									label={ __(
+										'Reader settings',
+										'wp-distraction-free-view'
+									) }
+									showTooltip={ false }
+									className="wpdfv-reader-desktop-settings"
+									aria-controls="wpdfv-reader-settings-panel"
+									aria-expanded={ isSettingsOpen }
+									onClick={ () =>
+										setIsSettingsOpen(
+											( value ) => ! value
+										)
+									}
+								/>
+								<ReaderButton
+									variant="link"
+									className="wpdfv-reader-mobile-settings"
+									aria-controls="wpdfv-reader-settings-panel"
+									aria-expanded={ isSettingsOpen }
+									onClick={ () =>
+										setIsSettingsOpen(
+											( value ) => ! value
+										)
+									}
+								>
+									{ __(
+										'Text settings',
+										'wp-distraction-free-view'
+									) }
+								</ReaderButton>
+							</>
 						) }
-						<ReaderButton
-							variant="link"
-							icon={ copyIcon }
-							label={ __(
-								'Copy Reader Mode link',
-								'wp-distraction-free-view'
-							) }
-							onClick={ copyReaderModeLink }
-							disabled={ isLoading || ! readerModeUrl }
-						/>
-						{ canNativeShare && (
+						<div className="wpdfv-reader-desktop-actions">
 							<ReaderButton
 								variant="link"
-								icon={ shareIcon }
+								icon={ copyIcon }
 								label={ __(
-									'Share Reader Mode link',
+									'Copy Reader Mode link',
 									'wp-distraction-free-view'
 								) }
-								onClick={ shareReaderModeLink }
+								onClick={ copyReaderModeLink }
 								disabled={ isLoading || ! readerModeUrl }
 							/>
-						) }
-						<ReaderButton
-							variant="link"
-							icon={ printIcon }
-							label={ __( 'Print', 'wp-distraction-free-view' ) }
-							onClick={ printReader }
-							disabled={ isLoading || ! content }
-						/>
-						<ReaderButton
-							variant="link"
-							icon={
-								isFullscreen
-									? exitFullscreenIcon
-									: fullscreenIcon
-							}
-							label={
-								isFullscreen
-									? __(
-											'Exit fullscreen',
+							{ canNativeShare && (
+								<ReaderButton
+									variant="link"
+									icon={ shareIcon }
+									label={ __(
+										'Share Reader Mode link',
+										'wp-distraction-free-view'
+									) }
+									onClick={ shareReaderModeLink }
+									disabled={ isLoading || ! readerModeUrl }
+								/>
+							) }
+							<ReaderButton
+								variant="link"
+								icon={ printIcon }
+								label={ __(
+									'Print',
+									'wp-distraction-free-view'
+								) }
+								onClick={ printReader }
+								disabled={ isLoading || ! content }
+							/>
+							<ReaderButton
+								variant="link"
+								icon={
+									isFullscreen
+										? exitFullscreenIcon
+										: fullscreenIcon
+								}
+								label={
+									isFullscreen
+										? __(
+												'Exit fullscreen',
+												'wp-distraction-free-view'
+											)
+										: __(
+												'Fullscreen',
+												'wp-distraction-free-view'
+											)
+								}
+								onClick={ toggleFullscreen }
+							/>
+						</div>
+						<details
+							className="wpdfv-reader-mobile-actions"
+							ref={ mobileActionsRef }
+						>
+							<summary>
+								{ __( 'More', 'wp-distraction-free-view' ) }
+							</summary>
+							<div className="wpdfv-reader-mobile-actions__panel">
+								{ canReadAloud && (
+									<ReaderButton
+										onClick={ () =>
+											runMobileAction( toggleReadAloud )
+										}
+										disabled={ isLoading || ! content }
+									>
+										{ speechButtonLabel }
+									</ReaderButton>
+								) }
+								{ canReadAloud &&
+									speechStatus !== 'stopped' && (
+										<ReaderButton
+											onClick={ () =>
+												runMobileAction( stopReadAloud )
+											}
+										>
+											{ __(
+												'Stop reading',
+												'wp-distraction-free-view'
+											) }
+										</ReaderButton>
+									) }
+								<ReaderButton
+									onClick={ () =>
+										runMobileAction( copyReaderModeLink )
+									}
+									disabled={ isLoading || ! readerModeUrl }
+								>
+									{ __(
+										'Copy Reader Mode link',
+										'wp-distraction-free-view'
+									) }
+								</ReaderButton>
+								{ canNativeShare && (
+									<ReaderButton
+										onClick={ () =>
+											runMobileAction(
+												shareReaderModeLink
+											)
+										}
+										disabled={
+											isLoading || ! readerModeUrl
+										}
+									>
+										{ __(
+											'Share Reader Mode link',
 											'wp-distraction-free-view'
-										)
-									: __(
-											'Fullscreen',
-											'wp-distraction-free-view'
-										)
-							}
-							onClick={ toggleFullscreen }
-						/>
+										) }
+									</ReaderButton>
+								) }
+								<ReaderButton
+									onClick={ () =>
+										runMobileAction( printReader )
+									}
+									disabled={ isLoading || ! content }
+								>
+									{ __(
+										'Print',
+										'wp-distraction-free-view'
+									) }
+								</ReaderButton>
+								<ReaderButton
+									onClick={ () =>
+										runMobileAction( toggleFullscreen )
+									}
+								>
+									{ isFullscreen
+										? __(
+												'Exit fullscreen',
+												'wp-distraction-free-view'
+											)
+										: __(
+												'Fullscreen',
+												'wp-distraction-free-view'
+											) }
+								</ReaderButton>
+							</div>
+						</details>
 					</div>
 				}
 				title={
