@@ -69,29 +69,42 @@ Run checks:
 ```bash
 composer validate --strict
 composer lint
+composer analyse
 composer test
 npm run lint:js
 npm run lint:css
 npm run build
 ```
 
-Run the WordPress integration suite against the WordPress test library:
+Run the WordPress integration suite against the WordPress test library. Use a disposable local database and set `WP_TEST_DB_USER` and `WP_TEST_DB_PASSWORD` to its test-only credentials.
 
 ```bash
-bash bin/install-wp-tests.sh wordpress_test root root localhost latest
+bash bin/install-wp-tests.sh wordpress_test "${WP_TEST_DB_USER:?}" "${WP_TEST_DB_PASSWORD:?}" localhost latest
 WP_TESTS_DIR=/tmp/wordpress-tests-lib composer test:integration
 WP_TESTS_DIR=/tmp/wordpress-tests-lib WP_MULTISITE=1 composer test:integration
 ```
 
-The integration suite is intentionally separate from `composer test`. It boots real WordPress APIs for REST routing, block registration/rendering, options, migrations, and multisite activation coverage.
+The integration suite is separate from `composer test`. It boots real WordPress APIs for REST routing, block registration/rendering, options, migrations, and multisite activation coverage.
 
 CI runs the plugin's unit tests on PHP 8.2 through 8.6. The compatibility jobs
 install and activate the plugin on each WordPress release line from 6.0 through
 7.2 and run the single-site integration suite. They use the latest patch on
-each line and a pinned 7.2 release candidate until a stable 7.2 is available.
+each line. The [version selector](.github/scripts/test-wordpress-versions.sh)
+falls back to 7.2-RC3 only if it finds no stable 7.2 entry. Record the exact
+version installed before reporting final-release coverage.
 The PHP pairings follow WordPress core compatibility, with separate coverage
 for the plugin's declared WordPress 6.0/PHP 8.2 minimum and for PHP 8.6 on
 WordPress 7.2. CI also runs the multisite suite on the current stable release.
+
+### Reader Mode browser and package checks
+
+After building assets, use `npm run test:browser -- tests/browser/reader-components.spec.js tests/browser/settings-save.spec.js` with `WPDFV_WP_JS_DIR` set to WordPress's `wp-includes/js/dist` directory. These tests load scripts into browser fixtures. They do not verify an installed plugin.
+
+For the [article smoke test](tests/browser/reader-mode.spec.js), set `WPDFV_SMOKE_BASE_URL` to a disposable site's URL and `WPDFV_SMOKE_READER_PATH` to an enabled synthetic article with a visible toggle. Run `npm run test:browser -- tests/browser/reader-mode.spec.js`. Without the base URL the suite skips. Record which tests actually ran.
+
+1. Follow the [production package job](.github/workflows/ci.yml) and run `bash .github/scripts/check-production-package.sh build/wp-distraction-free-view` on the staged directory. Record the ZIP hash and compare the active plugin files and loaded Reader script with the archive.
+2. On a fresh site, enable posts and add a manual toggle. As a signed-out visitor, open Reader Mode and exit to the same article. In a new session, visit the ordinary article URL without activating Reader Mode and verify the theme layout remains visible.
+3. On a separate site, record the previous version's enabled post types and automatic button placement. Replace the plugin through WordPress, reload the settings and check the article for missing or duplicate toggles. Trace migration failures to [Upgrades.php](src/Admin/Upgrades.php).
 
 ## Release Workflow
 
