@@ -205,8 +205,11 @@ jobs:
 
       - name: Test an installed ZIP upgrade on WordPress 7.2
         run: |
-          core="$RUNNER_TEMP/package-wordpress"
-          wp core download --version=7.2 --path="$core"
+          fixture=$(mktemp -d "$RUNNER_TEMP/package-wordpress.XXXXXXXX")
+          core="$fixture/wordpress"
+          curl -fsSL --retry 3 https://wordpress.org/wordpress-7.2.zip -o "$fixture/core.zip"
+          echo "1c2cc8b25bf47aedc0bf5efcdd3188280cadab326ef40f2f90f84940517889a7  $fixture/core.zip" | sha256sum --check
+          unzip -q "$fixture/core.zip" -d "$fixture"
           wp core verify-checksums --version=7.2 --path="$core"
           wp config create --path="$core" --dbname=wordpress_test --dbuser=root --dbpass=root --dbhost=127.0.0.1
           wp core install --path="$core" --url=http://127.0.0.1:8889 --title=Reader --admin_user=reader --admin_email=reader@example.test --skip-email >/dev/null
