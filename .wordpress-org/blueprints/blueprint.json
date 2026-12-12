@@ -1,0 +1,14 @@
+{
+  "$schema": "https://playground.wordpress.net/blueprint-schema.json",
+  "landingPage": "/?p=1234",
+  "preferredVersions": {
+    "php": "8.3",
+    "wp": "latest"
+  },
+  "steps": [
+    {
+      "step": "runPHP",
+      "code": "<?php\nrequire_once '/wordpress/wp-load.php';\n\n$post_id = wp_insert_post( array(\n    'import_id'    => 1234,\n    'post_type'    => 'post',\n    'post_status'  => 'publish',\n    'post_title'   => 'A walk along the river',\n    'post_content' => '<!-- wp:paragraph --><p>Some walks invite you to slow down. Follow the river for a few minutes and the familiar streets give way to trees, water, and the sound of birds.</p><!-- /wp:paragraph -->\n<!-- wp:shortcode -->[wpdfv]<!-- /wp:shortcode -->\n<!-- wp:heading --><h2 class=\"wp-block-heading\">At the water’s edge</h2><!-- /wp:heading -->\n<!-- wp:paragraph --><p>The path bends around a stand of willows. On the opposite bank, a heron stands still at the edge of the water. There is room here to pause and notice the details you might usually pass by.</p><!-- /wp:paragraph -->\n<!-- wp:paragraph --><p>A little farther on, the path opens into a meadow. In spring, the grass is dotted with wildflowers. Later in the year, seed heads catch the light and lean toward the river.</p><!-- /wp:paragraph -->\n<!-- wp:heading --><h2 class=\"wp-block-heading\">A slower way home</h2><!-- /wp:heading -->\n<!-- wp:paragraph --><p>Before turning back, choose one thing to remember: the shape of a leaf, the rhythm of the water, or the changing light. A short walk can leave you with more to notice on the way home.</p><!-- /wp:paragraph -->',\n), true );\n\nif ( is_wp_error( $post_id ) || 1234 !== $post_id ) {\n    throw new RuntimeException( 'Could not create the Reader Mode sample article.' );\n}\n"
+    }
+  ]
+}

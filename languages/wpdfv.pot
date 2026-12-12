@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-05-18T09:33:37+00:00\n"
+"POT-Creation-Date: 2026-12-12T11:14:34+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: wp-distraction-free-view\n"
@@ -18,7 +18,7 @@ msgstr ""
 #: wp-distraction-free-view.php
 #: src/Admin/Settings.php:46
 #: src/Includes/Blocks.php:62
-#: src/Includes/Templates.php:55
+#: src/Includes/Templates.php:73
 msgid "WP Distraction Free View"
 msgstr ""
 
@@ -42,32 +42,135 @@ msgstr ""
 msgid "https://mehulgohil.com/"
 msgstr ""
 
+#: src/Admin/ContentSettings.php:101
+#: src/Admin/Settings.php:47
+#: src/Includes/Abilities.php:64
+#: assets/dist/js/wpdfv.js:3
+msgid "Reader Mode"
+msgstr ""
+
+#: src/Admin/ContentSettings.php:125
+msgid "Availability"
+msgstr ""
+
+#: src/Admin/ContentSettings.php:129
+msgid "Use global settings"
+msgstr ""
+
+#: src/Admin/ContentSettings.php:130
+msgid "Enabled for this content"
+msgstr ""
+
+#: src/Admin/ContentSettings.php:131
+msgid "Disabled for this content"
+msgstr ""
+
+#: src/Admin/ContentSettings.php:138
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/src/js/admin/wpdfv-admin.js:1021
+msgid "Template"
+msgstr ""
+
+#: src/Admin/ContentSettings.php:140
+msgid "Use global template"
+msgstr ""
+
+#: src/Admin/ContentSettings.php:150
+msgid "These settings apply to this item in the Reader Mode button, blocks, and content endpoint."
+msgstr ""
+
 #: src/Admin/Filters.php:44
 msgid "Settings"
 msgstr ""
 
 #: src/Admin/Filters.php:49
 #: assets/dist/js/wpdfv-admin.js:2
-#: assets/src/js/admin/wpdfv-admin.js:375
+#: assets/src/js/admin/wpdfv-admin.js:587
 msgid "Support"
 msgstr ""
 
-#: src/Admin/Settings.php:47
-#: assets/dist/js/wpdfv.js:1
-#: assets/src/js/frontend/wpdfv.js:464
-msgid "Reader Mode"
+#: src/Admin/MorePluginsCatalog.php:57
+msgid "Perform"
 msgstr ""
 
-#: src/Admin/SettingsApi.php:180
+#: src/Admin/MorePluginsCatalog.php:58
+msgid "Improve WordPress performance with focused caching and runtime optimizations."
+msgstr ""
+
+#: src/Admin/MorePluginsCatalog.php:66
+msgid "Klaive"
+msgstr ""
+
+#: src/Admin/MorePluginsCatalog.php:67
+msgid "Connect GiveWP donation activity with Klaviyo email audiences."
+msgstr ""
+
+#: src/Admin/MorePluginsCatalog.php:75
+msgid "CleanLinks"
+msgstr ""
+
+#: src/Admin/MorePluginsCatalog.php:76
+msgid "Create cleaner, branded links from inside WordPress."
+msgstr ""
+
+#: src/Admin/MorePluginsCatalog.php:83
+msgid "PreviewShare"
+msgstr ""
+
+#: src/Admin/MorePluginsCatalog.php:84
+msgid "Securely share previews of draft, pending, or scheduled content without publishing it."
+msgstr ""
+
+#: src/Admin/MorePluginsCatalog.php:91
+msgid "MG - Instamojo for GiveWP"
+msgstr ""
+
+#: src/Admin/MorePluginsCatalog.php:92
+msgid "Accept Instamojo payments in GiveWP donation forms."
+msgstr ""
+
+#: src/Admin/MorePluginsCatalog.php:139
+msgid "OneCaptcha"
+msgstr ""
+
+#: src/Admin/MorePluginsCatalog.php:140
+msgid "Premium CAPTCHA protection built for focused WordPress forms and conversion flows."
+msgstr ""
+
+#: src/Admin/MorePluginsCatalog.php:148
+msgid "ThemeRouter"
+msgstr ""
+
+#: src/Admin/MorePluginsCatalog.php:149
+msgid "Route WordPress visitors to purpose-built theme experiences without duplicating sites."
+msgstr ""
+
+#: src/Admin/PluginActions.php:63
 msgid "Plugin is not available from this screen."
 msgstr ""
 
-#: src/Admin/SettingsApi.php:189
+#: src/Admin/PluginActions.php:72
 msgid "Sorry, you are not allowed to install plugins."
 msgstr ""
 
-#: src/Admin/SettingsApi.php:199
+#: src/Admin/PluginActions.php:82
 msgid "Sorry, you are not allowed to activate plugins."
+msgstr ""
+
+#: src/Admin/PluginActions.php:91
+msgid "Plugin action is not supported."
+msgstr ""
+
+#: src/Admin/PluginActions.php:133
+msgid "Plugin download link could not be found."
+msgstr ""
+
+#: src/Admin/PluginActions.php:155
+msgid "Plugin could not be installed."
+msgstr ""
+
+#: src/Admin/PluginActions.php:178
+msgid "Plugin must be installed before it can be activated."
 msgstr ""
 
 #: src/Admin/PluginActions.php:186
@@ -79,688 +182,1182 @@ msgid "This plugin must be activated from the network administration screen."
 msgstr ""
 
 #: src/Admin/SettingsApi.php:208
-msgid "Plugin action is not supported."
+msgid "(no title)"
 msgstr ""
 
-#: src/Admin/SettingsApi.php:351
-msgid "Perform"
+#: src/Admin/SettingsApi.php:296
+#: assets/dist/js/wpdfv-admin.js:3
+#: assets/src/js/admin/wpdfv-admin.js:289
+msgid "Another settings save is in progress. Please try again."
 msgstr ""
 
-#: src/Admin/SettingsApi.php:352
-msgid "Improve WordPress performance with focused caching and runtime optimizations."
+#: src/Admin/SettingsApi.php:347
+msgid "Labels must be text."
 msgstr ""
 
 #: src/Admin/SettingsApi.php:359
-msgid "Klaive"
+#: assets/dist/js/wpdfv-admin.js:3
+#: assets/src/js/admin/wpdfv-admin.js:294
+msgid "Settings changed in another session. Reload the page before saving."
 msgstr ""
 
-#: src/Admin/SettingsApi.php:360
-msgid "Connect GiveWP donation activity with Klaviyo email audiences."
+#: src/Admin/SettingsApi.php:388
+#: assets/dist/js/wpdfv-admin.js:3
+#: assets/src/js/admin/wpdfv-admin.js:284
+msgid "Settings could not be saved."
 msgstr ""
 
-#: src/Admin/SettingsApi.php:367
-msgid "CleanLinks"
-msgstr ""
-
-#: src/Admin/SettingsApi.php:368
-msgid "Create cleaner, branded links from inside WordPress."
-msgstr ""
-
-#: src/Admin/SettingsApi.php:374
-msgid "MG - Instamojo for GiveWP"
-msgstr ""
-
-#: src/Admin/SettingsApi.php:375
-msgid "Accept Instamojo payments in GiveWP donation forms."
-msgstr ""
-
-#: src/Admin/SettingsApi.php:394
-msgid "OneCaptcha"
-msgstr ""
-
-#: src/Admin/SettingsApi.php:395
-msgid "Premium CAPTCHA protection built for focused WordPress forms and conversion flows."
-msgstr ""
-
-#: src/Admin/SettingsApi.php:402
-msgid "ThemeRouter"
-msgstr ""
-
-#: src/Admin/SettingsApi.php:403
-msgid "Route WordPress visitors to purpose-built theme experiences without duplicating sites."
-msgstr ""
-
-#: src/Admin/SettingsApi.php:494
-msgid "Plugin download link could not be found."
-msgstr ""
-
-#: src/Admin/SettingsApi.php:516
-msgid "Plugin could not be installed."
-msgstr ""
-
-#: src/Admin/SettingsApi.php:539
-msgid "Plugin must be installed before it can be activated."
-msgstr ""
-
-#: src/Admin/Upgrades.php:103
+#: src/Admin/Upgrades.php:136
 msgid "WP Distraction Free View could not complete its Reader Mode settings upgrade. The upgrade will be retried."
 msgstr ""
 
-#: src/Includes/Reader.php:152
+#: src/Includes/Abilities.php:65
+msgid "Read-only access to public content available in Reader Mode."
+msgstr ""
+
+#: src/Includes/Abilities.php:81
+msgid "Get Reader Mode content"
+msgstr ""
+
+#: src/Includes/Abilities.php:82
+msgid "Returns structured Reader Mode data for publicly readable content."
+msgstr ""
+
+#: src/Includes/Abilities.php:89
+msgid "ID of the public post to read."
+msgstr ""
+
+#: src/Includes/Abilities.php:161
+#: src/Includes/Shortcodes/Main.php:142
+#: src/Includes/Shortcodes/Main.php:194
+msgid "This content is not available in Reader Mode."
+msgstr ""
+
+#: src/Includes/Reader.php:293
 #: assets/dist/js/wpdfv-block.js:1
-#: assets/src/js/block/reader-button.js:14
-#: assets/src/js/block/reader-button.js:35
+#: assets/src/js/block/reader-button.js:15
+#: assets/src/js/block/reader-button.js:37
 msgid "Read in Reader Mode"
 msgstr ""
 
-#: src/Includes/Reader.php:163
-#: assets/dist/js/wpdfv.js:1
-#: assets/src/js/frontend/wpdfv.js:404
+#: src/Includes/Reader.php:304
+#: assets/dist/js/wpdfv.js:3
 msgid "Exit Reader Mode"
 msgstr ""
 
-#: src/Includes/Reader.php:220
+#: src/Includes/Reader.php:361
 msgid "Manual only"
 msgstr ""
 
-#: src/Includes/Reader.php:224
+#: src/Includes/Reader.php:365
 msgid "Before content"
 msgstr ""
 
-#: src/Includes/Reader.php:228
+#: src/Includes/Reader.php:369
 msgid "After content"
 msgstr ""
 
-#: src/Includes/Reader.php:232
+#: src/Includes/Reader.php:373
 msgid "Floating button"
 msgstr ""
 
-#: src/Includes/Reader.php:248
+#: src/Includes/Reader.php:389
 #: assets/dist/js/wpdfv.js:1
-#: assets/src/js/frontend/wpdfv.js:35
 msgid "Light"
 msgstr ""
 
-#: src/Includes/Reader.php:252
+#: src/Includes/Reader.php:393
 #: assets/dist/js/wpdfv.js:1
-#: assets/src/js/frontend/wpdfv.js:36
 msgid "Dark"
 msgstr ""
 
-#: src/Includes/Reader.php:256
+#: src/Includes/Reader.php:397
 #: assets/dist/js/wpdfv.js:1
-#: assets/src/js/frontend/wpdfv.js:37
 msgid "Sepia"
 msgstr ""
 
-#: src/Includes/Reader.php:272
+#: src/Includes/Reader.php:413
 #: assets/dist/js/wpdfv.js:1
-#: assets/src/js/frontend/wpdfv.js:40
 msgid "Narrow"
 msgstr ""
 
-#: src/Includes/Reader.php:276
-#: src/Includes/Reader.php:300
+#: src/Includes/Reader.php:417
+#: src/Includes/Reader.php:441
 #: assets/dist/js/wpdfv.js:1
-#: assets/src/js/frontend/wpdfv.js:29
-#: assets/src/js/frontend/wpdfv.js:42
-#: assets/src/js/frontend/wpdfv.js:53
-#: assets/src/js/frontend/wpdfv.js:67
 msgid "Default"
 msgstr ""
 
-#: src/Includes/Reader.php:280
+#: src/Includes/Reader.php:421
 #: assets/dist/js/wpdfv.js:1
-#: assets/src/js/frontend/wpdfv.js:45
 msgid "Wide"
 msgstr ""
 
-#: src/Includes/Reader.php:296
+#: src/Includes/Reader.php:437
 #: assets/dist/js/wpdfv.js:1
-#: assets/src/js/frontend/wpdfv.js:27
 msgid "Small"
 msgstr ""
 
-#: src/Includes/Reader.php:304
+#: src/Includes/Reader.php:445
 #: assets/dist/js/wpdfv.js:1
-#: assets/src/js/frontend/wpdfv.js:32
 msgid "Large"
 msgstr ""
 
-#: assets/dist/js/wpdfv.js:1
-#: assets/src/js/frontend/wpdfv.js:57
-#: assets/src/js/frontend/wpdfv.js:71
-msgid "Relaxed"
+#. translators: %s: embed provider name.
+#: src/Includes/Reader.php:961
+#, php-format
+msgid "%s embed"
 msgstr ""
 
-#: assets/dist/js/wpdfv.js:1
-#: assets/src/js/frontend/wpdfv.js:61
-#: assets/src/js/frontend/wpdfv.js:75
-msgid "Spacious"
+#. translators: %s: embed provider name.
+#: src/Includes/Reader.php:1090
+#, php-format
+msgid "Open %s content"
 msgstr ""
 
 #. translators: %s: Reading time in minutes.
-#: src/Includes/Reader.php:434
+#: src/Includes/Reader.php:2367
 #, php-format
 msgid "%s min read"
 msgid_plural "%s min read"
 msgstr[0] ""
 msgstr[1] ""
 
-#: src/Includes/Shortcodes/Main.php:86
+#: src/Includes/Shortcodes/Main.php:90
 msgid "Post ID to render in Reader Mode."
 msgstr ""
 
-#: src/Includes/Shortcodes/Main.php:112
+#: src/Includes/Shortcodes/Main.php:108
+msgid "Post ID to return as structured Reader Mode content."
+msgstr ""
+
+#: src/Includes/Shortcodes/Main.php:134
+#: src/Includes/Shortcodes/Main.php:186
 msgid "Post not found."
 msgstr ""
 
-#: src/Includes/Shortcodes/Main.php:120
-msgid "This content is not available in Reader Mode."
-msgstr ""
-
-#: src/Includes/Templates.php:191
-#: src/Includes/Templates.php:259
+#: src/Includes/Templates.php:269
+#: src/Includes/Templates.php:336
+#: src/Includes/Templates.php:368
 msgid "Default Reader Mode layout"
 msgstr ""
 
-#: src/Includes/Templates.php:192
-#: src/Includes/Templates.php:260
+#: src/Includes/Templates.php:270
+#: src/Includes/Templates.php:369
 msgid "Displays the current post content inside the frontend Reader Mode view."
 msgstr ""
 
+#: wp-distraction-free-view.php:51
+msgid "WP Distraction Free View requires the Composer autoloader. Run composer install or install the packaged plugin release."
+msgstr ""
+
 #: assets/dist/js/wpdfv-admin.js:1
-#: assets/src/js/admin/wpdfv-admin.js:314
+#: assets/src/js/admin/wpdfv-admin.js:519
 msgid "WP Distraction"
 msgstr ""
 
 #: assets/dist/js/wpdfv-admin.js:1
-#: assets/src/js/admin/wpdfv-admin.js:320
+#: assets/src/js/admin/wpdfv-admin.js:525
 msgid "Free View"
 msgstr ""
 
 #. translators: %s: Plugin version.
 #: assets/dist/js/wpdfv-admin.js:2
-#: assets/src/js/admin/wpdfv-admin.js:328
+#: assets/src/js/admin/wpdfv-admin.js:536
 #, js-format
 msgid "v%s"
 msgstr ""
 
 #: assets/dist/js/wpdfv-admin.js:2
-#: assets/src/js/admin/wpdfv-admin.js:337
+#: assets/src/js/admin/wpdfv-admin.js:545
 msgid "WP Distraction Free View settings"
 msgstr ""
 
 #: assets/dist/js/wpdfv-admin.js:2
-#: assets/src/js/admin/wpdfv-admin.js:369
+#: assets/src/js/admin/wpdfv-admin.js:581
 msgid "View Documentation"
 msgstr ""
 
 #: assets/dist/js/wpdfv-admin.js:2
-#: assets/src/js/admin/wpdfv-admin.js:399
-msgid "Automatic toggle is enabled"
+#: assets/src/js/admin/wpdfv-admin.js:618
+msgid "General"
 msgstr ""
 
 #: assets/dist/js/wpdfv-admin.js:2
-#: assets/src/js/admin/wpdfv-admin.js:400
-msgid "Manual placement only"
+#: assets/src/js/admin/wpdfv-admin.js:621
+#: assets/src/js/admin/wpdfv-admin.js:638
+msgid "Appearance"
 msgstr ""
 
 #: assets/dist/js/wpdfv-admin.js:2
-#: assets/dist/js/wpdfv-admin.js:4
-#: assets/src/js/admin/wpdfv-admin.js:73
-#: assets/src/js/admin/wpdfv-admin.js:411
-msgid "Configure"
+#: assets/src/js/admin/wpdfv-admin.js:625
+#: assets/src/js/admin/wpdfv-admin.js:645
+msgid "Reading tools"
 msgstr ""
 
 #: assets/dist/js/wpdfv-admin.js:2
-#: assets/src/js/admin/wpdfv-admin.js:412
-msgid "Tune the reading experience"
+#: assets/src/js/admin/wpdfv-admin.js:627
+msgid "Advanced"
 msgstr ""
 
 #: assets/dist/js/wpdfv-admin.js:2
-#: assets/src/js/admin/wpdfv-admin.js:416
-msgid "Choose where Reader Mode is available, how visitors open it, and which reading preferences are shown."
+#: assets/src/js/admin/wpdfv-admin.js:631
+msgid "Reader Mode settings"
 msgstr ""
 
 #: assets/dist/js/wpdfv-admin.js:2
-#: assets/src/js/admin/wpdfv-admin.js:425
-msgid "Reader Mode summary"
+#: assets/src/js/admin/wpdfv-admin.js:632
+msgid "Choose where readers can open a more focused view."
 msgstr ""
 
 #: assets/dist/js/wpdfv-admin.js:2
-#: assets/src/js/admin/wpdfv-admin.js:431
-msgid "Current setup"
+#: assets/src/js/admin/wpdfv-admin.js:639
+msgid "Set a comfortable starting point for every reader."
 msgstr ""
 
 #: assets/dist/js/wpdfv-admin.js:2
-#: assets/src/js/admin/wpdfv-admin.js:437
+#: assets/src/js/admin/wpdfv-admin.js:646
+msgid "Give readers useful controls without adding distractions."
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/src/js/admin/wpdfv-admin.js:652
+msgid "Advanced settings"
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/src/js/admin/wpdfv-admin.js:653
+msgid "Fine-tune Reader Mode with scoped custom styles."
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/src/js/admin/wpdfv-admin.js:681
+msgid "Unsaved changes"
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/src/js/admin/wpdfv-admin.js:695
+#: assets/src/js/admin/wpdfv-admin.js:1273
+msgid "Saving"
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/src/js/admin/wpdfv-admin.js:696
+#: assets/src/js/admin/wpdfv-admin.js:1274
+msgid "Save settings"
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/src/js/admin/wpdfv-admin.js:707
+msgid "Configure sections"
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/src/js/admin/wpdfv-admin.js:732
+msgid "Settings section"
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/src/js/admin/wpdfv-admin.js:752
+msgid "Where Reader Mode is available"
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/src/js/admin/wpdfv-admin.js:756
+msgid "Enable Reader Mode for the public content types on your site."
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/src/js/admin/wpdfv-admin.js:785
+msgid "Choose at least one content type to make Reader Mode available."
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/src/js/admin/wpdfv-admin.js:794
+#: assets/src/js/admin/wpdfv-admin.js:805
+msgid "Toggle placement"
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/src/js/admin/wpdfv-admin.js:798
+msgid "Choose how visitors enter Reader Mode."
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/src/js/admin/wpdfv-admin.js:853
+msgid "Button labels"
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/src/js/admin/wpdfv-admin.js:857
+msgid "Use clear labels that fit your site."
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/src/js/admin/wpdfv-admin.js:866
+msgid "Open label"
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/src/js/admin/wpdfv-admin.js:877
+msgid "Shown on the Reader Mode toggle and shortcode output."
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/src/js/admin/wpdfv-admin.js:885
+msgid "Close label"
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/src/js/admin/wpdfv-admin.js:896
+msgid "Accessible label for the Reader Mode close control."
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/src/js/admin/wpdfv-admin.js:909
+msgid "Reader theme"
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/src/js/admin/wpdfv-admin.js:913
+msgid "Choose the default look. Visitors can adjust it in Reader Mode."
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/src/js/admin/wpdfv-admin.js:920
+msgid "Default reader theme"
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/src/js/admin/wpdfv-admin.js:968
+msgid "Reading layout"
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/src/js/admin/wpdfv-admin.js:972
+msgid "Comfortable defaults for longer articles."
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/dist/js/wpdfv-admin.js:3
+#: assets/dist/js/wpdfv.js:3
+#: assets/src/js/admin/wpdfv-admin.js:978
+#: assets/src/js/admin/wpdfv-admin.js:1924
+msgid "Content width"
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/dist/js/wpdfv-admin.js:3
+#: assets/dist/js/wpdfv.js:3
+#: assets/src/js/admin/wpdfv-admin.js:993
+#: assets/src/js/admin/wpdfv-admin.js:1938
+msgid "Font size"
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/src/js/admin/wpdfv-admin.js:1009
+msgid "Reader template"
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/src/js/admin/wpdfv-admin.js:1013
+msgid "Choose the block-based layout used inside Reader Mode."
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/src/js/admin/wpdfv-admin.js:1036
+msgid "Visitor preferences"
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/src/js/admin/wpdfv-admin.js:1040
+msgid "Let readers make the experience their own."
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/src/js/admin/wpdfv-admin.js:1047
+msgid "Show reader preference controls"
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/src/js/admin/wpdfv-admin.js:1060
+msgid "Theme, text size, and width preferences are saved only in the visitor browser."
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/src/js/admin/wpdfv-admin.js:1072
+msgid "Reading assistance"
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/src/js/admin/wpdfv-admin.js:1076
+msgid "Choose the tools available inside Reader Mode."
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/dist/js/wpdfv-admin.js:3
+#: assets/src/js/admin/wpdfv-admin.js:1084
+#: assets/src/js/admin/wpdfv-admin.js:1949
+msgid "Reading progress"
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/src/js/admin/wpdfv-admin.js:1097
+msgid "Show how far the visitor has read."
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/src/js/admin/wpdfv-admin.js:1104
+msgid "Estimated reading time"
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/src/js/admin/wpdfv-admin.js:1117
+msgid "Help readers know what to expect."
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/dist/js/wpdfv.js:3
+#: assets/src/js/admin/wpdfv-admin.js:1124
+msgid "Table of contents"
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/src/js/admin/wpdfv-admin.js:1135
+msgid "Show navigation when an article has multiple headings."
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/dist/js/wpdfv.js:1
+#: assets/dist/js/wpdfv.js:2
+#: assets/src/js/admin/wpdfv-admin.js:1142
+msgid "Resume reading"
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/src/js/admin/wpdfv-admin.js:1155
+msgid "Offer to continue from the last position in this browser."
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/src/js/admin/wpdfv-admin.js:1162
+msgid "Offer read aloud controls"
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/src/js/admin/wpdfv-admin.js:1173
+msgid "Uses the visitor browser speech engine and is off by default."
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/src/js/admin/wpdfv-admin.js:1180
+msgid "Publish Reader Mode discovery metadata"
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/src/js/admin/wpdfv-admin.js:1193
+msgid "Adds a structured content link and JSON-LD on eligible public content."
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/src/js/admin/wpdfv-admin.js:1202
+msgid "Reading stays personal"
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/src/js/admin/wpdfv-admin.js:1208
+msgid "Resume positions and reader preferences are stored in the visitor browser. No account is required."
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/src/js/admin/wpdfv-admin.js:1220
+msgid "Custom CSS"
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/src/js/admin/wpdfv-admin.js:1224
+msgid "Apply styles only to the Reader Mode experience."
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/src/js/admin/wpdfv-admin.js:1242
+msgid "Custom CSS is unavailable"
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/src/js/admin/wpdfv-admin.js:1248
+msgid "An administrator with permission to edit CSS can configure Reader Mode styles."
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/src/js/admin/wpdfv-admin.js:1260
+#: assets/src/js/admin/wpdfv-admin.js:1312
+msgid "Reader preview"
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/src/js/admin/wpdfv-admin.js:1309
+msgid "Sample reader preview"
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/src/js/admin/wpdfv-admin.js:1325
+msgid "The reading room"
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/src/js/admin/wpdfv-admin.js:1328
+msgid "A little space to think."
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/src/js/admin/wpdfv-admin.js:1335
+msgid "4 min read"
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/src/js/admin/wpdfv-admin.js:1339
+msgid "Good ideas need room to breathe. Step away from the noise and settle into the words in front of you."
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/src/js/admin/wpdfv-admin.js:1345
+msgid "A simpler view brings the story into focus, one paragraph at a time."
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/src/js/admin/wpdfv-admin.js:1359
+msgid "Sample content. Preview of reader defaults, not a live post."
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/src/js/admin/wpdfv-admin.js:1366
+msgid "Your theme stays yours."
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/src/js/admin/wpdfv-admin.js:1369
+msgid "Reader Mode opens over your content. Your original page layout stays unchanged."
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/src/js/admin/wpdfv-admin.js:1380
+msgid "Add the Reader Mode Toggle block or shortcode."
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/src/js/admin/wpdfv-admin.js:1384
+msgid "Place a toggle above the article."
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/src/js/admin/wpdfv-admin.js:1388
+msgid "Place a toggle below the article."
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/src/js/admin/wpdfv-admin.js:1392
+msgid "Keep a toggle visible as visitors scroll."
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/src/js/admin/wpdfv-admin.js:1479
+msgid "Reader Mode CSS"
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/src/js/admin/wpdfv-admin.js:1499
+msgid "Scope selectors to .wpdfv-reader-modal, .wpdfv-reader-content, or .wpdfv-fullscreen-container."
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/src/js/admin/wpdfv-admin.js:1506
+msgid "Scoped selector examples"
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/src/js/admin/wpdfv-admin.js:1512
+msgid "Example CSS"
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/dist/js/wpdfv-admin.js:3
+#: assets/src/js/admin/wpdfv-admin.js:1562
+#: assets/src/js/admin/wpdfv-admin.js:1750
+msgid "Try it on one post"
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/src/js/admin/wpdfv-admin.js:1565
+msgid "Choose a published post or page to see how it looks in Reader Mode. Only content where Reader Mode is available is shown."
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/src/js/admin/wpdfv-admin.js:1579
+msgid "Search published content"
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/src/js/admin/wpdfv-admin.js:1587
+msgid "Search"
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/src/js/admin/wpdfv-admin.js:1592
+msgid "Loading content…"
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/src/js/admin/wpdfv-admin.js:1597
+msgid "Content could not be loaded."
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/src/js/admin/wpdfv-admin.js:1605
+msgid "Try again"
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/src/js/admin/wpdfv-admin.js:1611
+msgid "No eligible published content was found on this page. Search for another title or check Reader Mode availability in Configure."
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/src/js/admin/wpdfv-admin.js:1620
+msgid "Published content"
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/src/js/admin/wpdfv-admin.js:1638
+msgid "Open Reader Mode"
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:2
+#: assets/src/js/admin/wpdfv-admin.js:1655
+msgid "Previous"
+msgstr ""
+
+#. translators: %d: the page of search results.
+#: assets/dist/js/wpdfv-admin.js:3
+#: assets/src/js/admin/wpdfv-admin.js:1660
+#, js-format
+msgid "Page %d"
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:3
+#: assets/src/js/admin/wpdfv-admin.js:1669
+msgid "Next"
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:3
+#: assets/src/js/admin/wpdfv-admin.js:1676
+msgid "Add the button for visitors"
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:3
+#: assets/src/js/admin/wpdfv-admin.js:1682
+msgid "For one post, edit it and add the Reader Mode Toggle block. In the classic editor, use the [wpdfv] shortcode. Update the post to show the button."
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:3
+#: assets/src/js/admin/wpdfv-admin.js:1694
+msgid "Edit to add the button"
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:3
+#: assets/src/js/admin/wpdfv-admin.js:1701
+msgid "To show the button automatically, choose Before content, After content, or Floating button under Configure → General, then save."
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:3
+#: assets/src/js/admin/wpdfv-admin.js:1707
+msgid "Set up automatic placement"
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:3
+#: assets/src/js/admin/wpdfv-admin.js:1731
+msgid "Reader Mode for your visitors"
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:3
+#: assets/src/js/admin/wpdfv-admin.js:1737
+msgid "A focused reading view for your content."
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:3
+#: assets/src/js/admin/wpdfv-admin.js:1743
+msgid "Let visitors open a post or page in a dedicated reading view, away from site navigation and sidebars. They can return to the original page whenever they choose."
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:3
+#: assets/src/js/admin/wpdfv-admin.js:1756
+msgid "Configure Reader Mode"
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:3
+#: assets/src/js/admin/wpdfv-admin.js:1762
+msgid "Read the guide"
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:3
+#: assets/src/js/admin/wpdfv-admin.js:1768
+msgid "Sample Reader Mode appearance"
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:3
+#: assets/src/js/admin/wpdfv-admin.js:1774
+msgid "Reader Mode · 4 min read"
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:3
+#: assets/src/js/admin/wpdfv-admin.js:1780
+msgid "Your content, easier to focus on."
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:3
+#: assets/src/js/admin/wpdfv-admin.js:1786
+msgid "Choose a comfortable text size, switch between light, dark, and sepia, and settle into the article."
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:3
+#: assets/src/js/admin/wpdfv-admin.js:1792
+msgid "Illustrative preview, not a live post"
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:3
+#: assets/src/js/admin/wpdfv-admin.js:1804
+msgid "Reader Mode features"
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:3
+#: assets/src/js/admin/wpdfv-admin.js:1811
+msgid "Comfortable reading"
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:3
+#: assets/src/js/admin/wpdfv-admin.js:1814
+msgid "Offer controls for theme, text size, width, and spacing. Visitors can also hide media, embeds, or comments when those controls are available."
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:3
+#: assets/src/js/admin/wpdfv-admin.js:1822
+msgid "Optional reading tools"
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:3
+#: assets/src/js/admin/wpdfv-admin.js:1828
+msgid "Show reading progress and estimated reading time. You can also enable a table of contents, resume reading, or read aloud when a matching local browser voice is available."
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:3
+#: assets/src/js/admin/wpdfv-admin.js:1836
+msgid "Preferences stay personal"
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:3
+#: assets/src/js/admin/wpdfv-admin.js:1842
+msgid "Reader preferences and resume positions are saved in the visitor’s browser. They do not change your post content or the defaults for other visitors."
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:3
+#: assets/src/js/admin/wpdfv-admin.js:1852
+msgid "Set up Reader Mode"
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:3
+#: assets/src/js/admin/wpdfv-admin.js:1857
+msgid "Choose where it is available"
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:3
+#: assets/src/js/admin/wpdfv-admin.js:1863
+msgid "In Configure → General, enable posts, pages, or other public content types. Individual posts can override Reader Mode availability in the editor."
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:3
+#: assets/src/js/admin/wpdfv-admin.js:1871
+msgid "Place the Reader Mode button"
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:3
+#: assets/src/js/admin/wpdfv-admin.js:1877
+msgid "Choose before content, after content, or a floating button. For manual placement, add the Reader Mode Toggle block or the [wpdfv] shortcode."
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:3
+#: assets/src/js/admin/wpdfv-admin.js:1885
+msgid "Set defaults, save, and try it"
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:3
+#: assets/src/js/admin/wpdfv-admin.js:1891
+msgid "Choose a theme, text size, and content width in Appearance. Save your settings, then open an enabled published post and try its Reader Mode button."
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:3
+#: assets/src/js/admin/wpdfv-admin.js:1899
+msgid "Block editor: search for Reader Mode Toggle. Shortcode placement:"
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:3
+#: assets/src/js/admin/wpdfv-admin.js:1907
+msgid "Your current configuration"
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:3
+#: assets/dist/js/wpdfv.js:3
+#: assets/src/js/admin/wpdfv-admin.js:1914
+msgid "Theme"
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:3
+#: assets/src/js/admin/wpdfv-admin.js:1956
+msgid "On"
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:3
+#: assets/src/js/admin/wpdfv-admin.js:1957
+msgid "Off"
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:3
+#: assets/src/js/admin/wpdfv-admin.js:1962
 msgid "Content types"
 msgstr ""
 
 #. translators: %d: Number of enabled post types.
 #: assets/dist/js/wpdfv-admin.js:3
-#: assets/dist/js/wpdfv-admin.js:4
-#: assets/src/js/admin/wpdfv-admin.js:445
-#: assets/src/js/admin/wpdfv-admin.js:824
+#: assets/src/js/admin/wpdfv-admin.js:1969
 #, js-format
 msgid "%d enabled"
 msgstr ""
 
 #: assets/dist/js/wpdfv-admin.js:3
-#: assets/src/js/admin/wpdfv-admin.js:455
-msgid "Placement"
+#: assets/src/js/admin/wpdfv-admin.js:1983
+msgid "Block editor"
 msgstr ""
 
 #: assets/dist/js/wpdfv-admin.js:3
-#: assets/src/js/admin/wpdfv-admin.js:469
-#: assets/src/js/admin/wpdfv-admin.js:814
+#: assets/src/js/admin/wpdfv-admin.js:1985
+msgid "Reader Mode Toggle"
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:3
+#: assets/src/js/admin/wpdfv-admin.js:1989
 msgid "Shortcode"
 msgstr ""
 
 #: assets/dist/js/wpdfv-admin.js:3
-#: assets/src/js/admin/wpdfv-admin.js:487
-#: assets/src/js/admin/wpdfv-admin.js:767
-msgid "Saving"
+#: assets/src/js/admin/wpdfv-admin.js:1995
+msgid "Plugin version"
 msgstr ""
 
 #: assets/dist/js/wpdfv-admin.js:3
-#: assets/src/js/admin/wpdfv-admin.js:488
-#: assets/src/js/admin/wpdfv-admin.js:768
-msgid "Save settings"
-msgstr ""
-
-#: assets/dist/js/wpdfv-admin.js:3
-#: assets/src/js/admin/wpdfv-admin.js:497
-msgid "Availability and placement"
-msgstr ""
-
-#: assets/dist/js/wpdfv-admin.js:3
-#: assets/src/js/admin/wpdfv-admin.js:501
-msgid "Control where Reader Mode is available and how visitors enter it."
-msgstr ""
-
-#: assets/dist/js/wpdfv-admin.js:3
-#: assets/src/js/admin/wpdfv-admin.js:508
-msgid "Automatically insert reader toggle"
-msgstr ""
-
-#: assets/dist/js/wpdfv-admin.js:3
-#: assets/src/js/admin/wpdfv-admin.js:533
-msgid "Leave this off when you only want to place the toggle with the block or shortcode."
-msgstr ""
-
-#: assets/dist/js/wpdfv-admin.js:3
-#: assets/src/js/admin/wpdfv-admin.js:542
-#: assets/src/js/admin/wpdfv-admin.js:820
-msgid "Post types"
-msgstr ""
-
-#: assets/dist/js/wpdfv-admin.js:3
-#: assets/src/js/admin/wpdfv-admin.js:548
-msgid "Choose the public content types where Reader Mode should be available."
-msgstr ""
-
-#: assets/dist/js/wpdfv-admin.js:3
-#: assets/src/js/admin/wpdfv-admin.js:574
-msgid "Toggle placement"
-msgstr ""
-
-#: assets/dist/js/wpdfv-admin.js:3
-#: assets/src/js/admin/wpdfv-admin.js:596
-msgid "Toggle label"
-msgstr ""
-
-#: assets/dist/js/wpdfv-admin.js:3
-#: assets/src/js/admin/wpdfv-admin.js:604
-msgid "Shown on the frontend Reader Mode toggle and shortcode output."
-msgstr ""
-
-#: assets/dist/js/wpdfv-admin.js:3
-#: assets/src/js/admin/wpdfv-admin.js:611
-msgid "Exit label"
-msgstr ""
-
-#: assets/dist/js/wpdfv-admin.js:3
-#: assets/src/js/admin/wpdfv-admin.js:619
-msgid "Accessible label for the Reader Mode close control."
-msgstr ""
-
-#: assets/dist/js/wpdfv-admin.js:3
-#: assets/src/js/admin/wpdfv-admin.js:628
-msgid "Reading tools"
-msgstr ""
-
-#: assets/dist/js/wpdfv-admin.js:3
-#: assets/src/js/admin/wpdfv-admin.js:632
-msgid "Choose the lightweight tools visitors can use while reading."
-msgstr ""
-
-#: assets/dist/js/wpdfv-admin.js:3
-#: assets/src/js/admin/wpdfv-admin.js:639
-msgid "Show reading progress"
-msgstr ""
-
-#: assets/dist/js/wpdfv-admin.js:3
-#: assets/src/js/admin/wpdfv-admin.js:652
-msgid "Show estimated reading time"
-msgstr ""
-
-#: assets/dist/js/wpdfv-admin.js:3
-#: assets/src/js/admin/wpdfv-admin.js:665
-msgid "Show reader preference controls"
-msgstr ""
-
-#: assets/dist/js/wpdfv-admin.js:3
-#: assets/src/js/admin/wpdfv-admin.js:676
-msgid "Preferences are saved only in the visitor browser."
-msgstr ""
-
-#: assets/dist/js/wpdfv-admin.js:3
-#: assets/src/js/admin/wpdfv-admin.js:687
-msgid "Default reader theme"
-msgstr ""
-
-#: assets/dist/js/wpdfv-admin.js:3
-#: assets/src/js/admin/wpdfv-admin.js:703
-msgid "Default content width"
-msgstr ""
-
-#: assets/dist/js/wpdfv-admin.js:3
-#: assets/src/js/admin/wpdfv-admin.js:719
-msgid "Default font size"
-msgstr ""
-
-#: assets/dist/js/wpdfv-admin.js:3
-#: assets/src/js/admin/wpdfv-admin.js:736
-msgid "Template"
-msgstr ""
-
-#: assets/dist/js/wpdfv-admin.js:3
-#: assets/src/js/admin/wpdfv-admin.js:737
-msgid "Select the block-based template used inside Reader Mode."
-msgstr ""
-
-#: assets/dist/js/wpdfv-admin.js:3
-#: assets/src/js/admin/wpdfv-admin.js:745
-msgid "Reader template"
-msgstr ""
-
-#: assets/dist/js/wpdfv-admin.js:3
-#: assets/src/js/admin/wpdfv-admin.js:793
-msgid "Frontend Reader Mode"
-msgstr ""
-
-#: assets/dist/js/wpdfv-admin.js:3
-#: assets/src/js/admin/wpdfv-admin.js:796
-msgid "Give visitors a calmer way to read."
-msgstr ""
-
-#: assets/dist/js/wpdfv-admin.js:3
-#: assets/src/js/admin/wpdfv-admin.js:802
-msgid "WP Distraction Free View turns long-form content into a focused reading experience without changing the original theme layout."
-msgstr ""
-
-#: assets/dist/js/wpdfv-admin.js:3
-#: assets/src/js/admin/wpdfv-admin.js:810
-msgid "Version"
-msgstr ""
-
-#: assets/dist/js/wpdfv-admin.js:4
-#: assets/src/js/admin/wpdfv-admin.js:834
-msgid "Quick start"
-msgstr ""
-
-#: assets/dist/js/wpdfv-admin.js:4
-#: assets/src/js/admin/wpdfv-admin.js:838
-msgid "Enable Reader Mode for the content types readers use most."
-msgstr ""
-
-#: assets/dist/js/wpdfv-admin.js:4
-#: assets/src/js/admin/wpdfv-admin.js:844
-msgid "Choose automatic placement, or place the Reader Mode Toggle block manually."
-msgstr ""
-
-#: assets/dist/js/wpdfv-admin.js:4
-#: assets/src/js/admin/wpdfv-admin.js:850
-msgid "Use [wpdfv] anywhere a shortcode is the better fit."
-msgstr ""
-
-#: assets/dist/js/wpdfv-admin.js:4
-#: assets/src/js/admin/wpdfv-admin.js:859
-msgid "Current defaults"
-msgstr ""
-
-#: assets/dist/js/wpdfv-admin.js:4
-#: assets/dist/js/wpdfv.js:1
-#: assets/src/js/admin/wpdfv-admin.js:863
-#: assets/src/js/frontend/wpdfv.js:172
-msgid "Theme"
-msgstr ""
-
-#: assets/dist/js/wpdfv-admin.js:4
-#: assets/src/js/admin/wpdfv-admin.js:872
-msgid "Width"
-msgstr ""
-
-#: assets/dist/js/wpdfv-admin.js:4
-#: assets/dist/js/wpdfv.js:1
-#: assets/src/js/admin/wpdfv-admin.js:882
-#: assets/src/js/frontend/wpdfv.js:166
-msgid "Font size"
-msgstr ""
-
-#: assets/dist/js/wpdfv-admin.js:4
-#: assets/src/js/admin/wpdfv-admin.js:893
-msgid "Progress"
-msgstr ""
-
-#: assets/dist/js/wpdfv-admin.js:4
-#: assets/src/js/admin/wpdfv-admin.js:897
-msgid "On"
-msgstr ""
-
-#: assets/dist/js/wpdfv-admin.js:4
-#: assets/src/js/admin/wpdfv-admin.js:898
-msgid "Off"
-msgstr ""
-
-#: assets/dist/js/wpdfv-admin.js:4
-#: assets/src/js/admin/wpdfv-admin.js:905
-msgid "Compatibility"
-msgstr ""
-
-#: assets/dist/js/wpdfv-admin.js:4
-#: assets/src/js/admin/wpdfv-admin.js:910
+#: assets/src/js/admin/wpdfv-admin.js:2000
 msgid "Minimum WordPress"
 msgstr ""
 
-#: assets/dist/js/wpdfv-admin.js:4
-#: assets/src/js/admin/wpdfv-admin.js:919
+#: assets/dist/js/wpdfv-admin.js:3
+#: assets/src/js/admin/wpdfv-admin.js:2005
 msgid "Minimum PHP"
 msgstr ""
 
-#: assets/dist/js/wpdfv-admin.js:4
-#: assets/src/js/admin/wpdfv-admin.js:77
-#: assets/src/js/admin/wpdfv-admin.js:940
-msgid "More Plugins"
+#: assets/dist/js/wpdfv-admin.js:3
+#: assets/src/js/admin/wpdfv-admin.js:2023
+msgid "More tools for your WordPress site"
 msgstr ""
 
-#: assets/dist/js/wpdfv-admin.js:4
-#: assets/src/js/admin/wpdfv-admin.js:941
-msgid "Extend your WordPress reading stack"
+#: assets/dist/js/wpdfv-admin.js:3
+#: assets/src/js/admin/wpdfv-admin.js:2027
+msgid "Optional companion plugins for performance, cleaner links, and focused site experiences."
 msgstr ""
 
-#: assets/dist/js/wpdfv-admin.js:4
-#: assets/src/js/admin/wpdfv-admin.js:945
-msgid "Install free companion plugins directly, or explore premium tools for focused WordPress workflows."
-msgstr ""
-
-#: assets/dist/js/wpdfv-admin.js:4
-#: assets/src/js/admin/wpdfv-admin.js:952
+#: assets/dist/js/wpdfv-admin.js:3
+#: assets/src/js/admin/wpdfv-admin.js:2034
 msgid "Free plugins"
 msgstr ""
 
-#: assets/dist/js/wpdfv-admin.js:4
-#: assets/src/js/admin/wpdfv-admin.js:953
+#: assets/dist/js/wpdfv-admin.js:3
+#: assets/src/js/admin/wpdfv-admin.js:2035
 msgid "Install or activate WordPress.org plugins without leaving this screen."
 msgstr ""
 
-#: assets/dist/js/wpdfv-admin.js:4
-#: assets/src/js/admin/wpdfv-admin.js:971
+#: assets/dist/js/wpdfv-admin.js:3
+#: assets/src/js/admin/wpdfv-admin.js:2053
 msgid "Paid plugins"
 msgstr ""
 
-#: assets/dist/js/wpdfv-admin.js:4
-#: assets/src/js/admin/wpdfv-admin.js:972
+#: assets/dist/js/wpdfv-admin.js:3
+#: assets/src/js/admin/wpdfv-admin.js:2054
 msgid "Premium products for stronger protection and controlled theme experiences."
 msgstr ""
 
-#: assets/dist/js/wpdfv-admin.js:4
-#: assets/src/js/admin/wpdfv-admin.js:1013
+#: assets/dist/js/wpdfv-admin.js:3
+#: assets/src/js/admin/wpdfv-admin.js:2066
+msgid "All companion plugins are optional. Reader Mode works independently."
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:3
+#: assets/src/js/admin/wpdfv-admin.js:2129
 msgid "WordPress.org"
 msgstr ""
 
-#: assets/dist/js/wpdfv-admin.js:4
-#: assets/src/js/admin/wpdfv-admin.js:1017
+#: assets/dist/js/wpdfv-admin.js:3
+#: assets/src/js/admin/wpdfv-admin.js:2136
 msgid "Website"
 msgstr ""
 
-#: assets/dist/js/wpdfv-admin.js:4
-#: assets/src/js/admin/wpdfv-admin.js:1043
+#: assets/dist/js/wpdfv-admin.js:3
+#: assets/src/js/admin/wpdfv-admin.js:2169
 msgid "View website"
 msgstr ""
 
-#: assets/dist/js/wpdfv-admin.js:4
-#: assets/src/js/admin/wpdfv-admin.js:1053
+#: assets/dist/js/wpdfv-admin.js:3
+#: assets/src/js/admin/wpdfv-admin.js:2179
 msgid "Active"
 msgstr ""
 
-#: assets/dist/js/wpdfv-admin.js:4
-#: assets/src/js/admin/wpdfv-admin.js:1060
+#: assets/dist/js/wpdfv-admin.js:3
+#: assets/src/js/admin/wpdfv-admin.js:2186
 msgid "Install"
 msgstr ""
 
-#: assets/dist/js/wpdfv-admin.js:4
-#: assets/src/js/admin/wpdfv-admin.js:1061
+#: assets/dist/js/wpdfv-admin.js:3
+#: assets/src/js/admin/wpdfv-admin.js:2187
 msgid "Activate"
 msgstr ""
 
-#: assets/dist/js/wpdfv-admin.js:4
-#: assets/src/js/admin/wpdfv-admin.js:1063
+#: assets/dist/js/wpdfv-admin.js:3
+#: assets/src/js/admin/wpdfv-admin.js:2189
 msgid "Installing"
 msgstr ""
 
-#: assets/dist/js/wpdfv-admin.js:4
-#: assets/src/js/admin/wpdfv-admin.js:1064
+#: assets/dist/js/wpdfv-admin.js:3
+#: assets/src/js/admin/wpdfv-admin.js:2190
 msgid "Activating"
 msgstr ""
 
-#: assets/dist/js/wpdfv-admin.js:4
-#: assets/src/js/admin/wpdfv-admin.js:69
+#: assets/dist/js/wpdfv-admin.js:3
+#: assets/src/js/admin/wpdfv-admin.js:101
 msgid "About"
 msgstr ""
 
-#: assets/dist/js/wpdfv-admin.js:4
-#: assets/src/js/admin/wpdfv-admin.js:108
+#: assets/dist/js/wpdfv-admin.js:3
+#: assets/src/js/admin/wpdfv-admin.js:105
+msgid "Configure"
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:3
+#: assets/src/js/admin/wpdfv-admin.js:109
+msgid "More Plugins"
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:3
+#: assets/src/js/admin/wpdfv-admin.js:166
 msgid "Settings could not be loaded."
 msgstr ""
 
-#: assets/dist/js/wpdfv-admin.js:4
-#: assets/src/js/admin/wpdfv-admin.js:152
-msgid "Settings saved."
+#: assets/dist/js/wpdfv-admin.js:3
+#: assets/src/js/admin/wpdfv-admin.js:409
+msgid "Loading settings…"
 msgstr ""
 
-#: assets/dist/js/wpdfv-admin.js:4
-#: assets/src/js/admin/wpdfv-admin.js:258
+#: assets/dist/js/wpdfv-admin.js:3
+#: assets/src/js/admin/wpdfv-admin.js:276
 msgid "Settings saved. You have unsaved changes."
 msgstr ""
 
-#: assets/dist/js/wpdfv-admin.js:4
-#: assets/src/js/admin/wpdfv-admin.js:161
-msgid "Settings could not be saved."
+#: assets/dist/js/wpdfv-admin.js:3
+#: assets/src/js/admin/wpdfv-admin.js:280
+msgid "Settings saved."
 msgstr ""
 
-#: assets/dist/js/wpdfv-admin.js:4
-#: assets/src/js/admin/wpdfv-admin.js:186
+#: assets/dist/js/wpdfv-admin.js:3
+#: assets/src/js/admin/wpdfv-admin.js:325
 msgid "Plugin installed. You can activate it now."
 msgstr ""
 
-#: assets/dist/js/wpdfv-admin.js:4
-#: assets/src/js/admin/wpdfv-admin.js:190
+#: assets/dist/js/wpdfv-admin.js:3
+#: assets/src/js/admin/wpdfv-admin.js:329
 msgid "Plugin activated."
 msgstr ""
 
-#: assets/dist/js/wpdfv-admin.js:4
-#: assets/src/js/admin/wpdfv-admin.js:201
+#: assets/dist/js/wpdfv-admin.js:3
+#: assets/src/js/admin/wpdfv-admin.js:340
 msgid "Plugin action could not be completed."
 msgstr ""
 
+#: assets/dist/js/wpdfv-admin.js:3
+#: assets/src/js/admin/wpdfv-admin.js:416
+msgid "Check your connection, then try again."
+msgstr ""
+
+#: assets/dist/js/wpdfv-admin.js:3
+#: assets/src/js/admin/wpdfv-admin.js:422
+msgid "Retry loading"
+msgstr ""
+
 #: assets/dist/js/wpdfv-block.js:1
-#: assets/src/js/block/reader-button.js:20
+#: assets/src/js/block/reader-button.js:26
 msgid "Reader Mode toggle"
 msgstr ""
 
 #: assets/dist/js/wpdfv-block.js:1
-#: assets/src/js/block/reader-button.js:27
+#: assets/src/js/block/reader-button.js:33
 msgid "Button text"
 msgstr ""
 
 #: assets/dist/js/wpdfv.js:1
-#: assets/src/js/frontend/wpdfv.js:178
-msgid "Content width"
+msgid "Relaxed"
 msgstr ""
 
 #: assets/dist/js/wpdfv.js:1
-#: assets/src/js/frontend/wpdfv.js:474
+msgid "Spacious"
+msgstr ""
+
+#: assets/dist/js/wpdfv.js:1
+msgid "Show images and media"
+msgstr ""
+
+#: assets/dist/js/wpdfv.js:1
+msgid "Show embedded content"
+msgstr ""
+
+#: assets/dist/js/wpdfv.js:1
+msgid "Show comments"
+msgstr ""
+
+#: assets/dist/js/wpdfv.js:1
+msgid "Read aloud"
+msgstr ""
+
+#: assets/dist/js/wpdfv.js:1
+msgid "Pause reading"
+msgstr ""
+
+#. translators: %d: Saved Reader Mode progress percentage.
+#: assets/dist/js/wpdfv.js:2
+#, js-format
+msgid "Resume from %d%%?"
+msgstr ""
+
+#: assets/dist/js/wpdfv.js:2
+msgid "Start over"
+msgstr ""
+
+#. translators: %1$s: Close button text. %2$s: The site's configured exit label.
+#: assets/dist/js/wpdfv.js:3
+#, js-format
+msgid "%1$s: %2$s"
+msgstr ""
+
+#: assets/dist/js/wpdfv.js:3
+msgid "Close"
+msgstr ""
+
+#: assets/dist/js/wpdfv.js:3
 msgid "Line height"
 msgstr ""
 
-#: assets/dist/js/wpdfv.js:1
-#: assets/src/js/frontend/wpdfv.js:480
+#: assets/dist/js/wpdfv.js:3
 msgid "Paragraph spacing"
 msgstr ""
 
-#: assets/dist/js/wpdfv.js:1
-#: assets/src/js/frontend/wpdfv.js:357
+#: assets/dist/js/wpdfv.js:3
+msgid "Content visibility"
+msgstr ""
+
+#: assets/dist/js/wpdfv.js:3
+msgid "Contents"
+msgstr ""
+
+#: assets/dist/js/wpdfv.js:3
+msgid "Media hidden"
+msgstr ""
+
+#: assets/dist/js/wpdfv.js:3
+msgid "Embedded content hidden"
+msgstr ""
+
+#: assets/dist/js/wpdfv.js:3
 msgid "This content could not be loaded in Reader Mode."
 msgstr ""
 
-#: assets/dist/js/wpdfv.js:1
-#: assets/src/js/frontend/wpdfv.js:418
-#: assets/src/js/frontend/wpdfv.js:479
-#: assets/src/js/frontend/wpdfv.js:486
+#: assets/dist/js/wpdfv.js:3
+msgid "Reader Mode link copied."
+msgstr ""
+
+#: assets/dist/js/wpdfv.js:3
+msgid "Reader Mode link could not be copied."
+msgstr ""
+
+#: assets/dist/js/wpdfv.js:3
+msgid "Reader Mode link is not available yet."
+msgstr ""
+
+#: assets/dist/js/wpdfv.js:3
+msgid "Reader Mode link shared."
+msgstr ""
+
+#: assets/dist/js/wpdfv.js:3
+msgid "Reader Mode link could not be shared."
+msgstr ""
+
+#: assets/dist/js/wpdfv.js:3
+msgid "Stop reading"
+msgstr ""
+
+#: assets/dist/js/wpdfv.js:3
+msgid "Stop"
+msgstr ""
+
+#: assets/dist/js/wpdfv.js:3
 msgid "Reader settings"
 msgstr ""
 
-#: assets/dist/js/wpdfv.js:1
-#: assets/src/js/frontend/wpdfv.js:434
+#: assets/dist/js/wpdfv.js:3
+msgid "Text settings"
+msgstr ""
+
+#: assets/dist/js/wpdfv.js:3
+msgid "Copy Reader Mode link"
+msgstr ""
+
+#: assets/dist/js/wpdfv.js:3
+msgid "Share Reader Mode link"
+msgstr ""
+
+#: assets/dist/js/wpdfv.js:3
 msgid "Print"
 msgstr ""
 
-#: assets/dist/js/wpdfv.js:1
-#: assets/src/js/frontend/wpdfv.js:449
+#: assets/dist/js/wpdfv.js:3
 msgid "Exit fullscreen"
 msgstr ""
 
-#: assets/dist/js/wpdfv.js:1
-#: assets/src/js/frontend/wpdfv.js:453
+#: assets/dist/js/wpdfv.js:3
 msgid "Fullscreen"
 msgstr ""
 
-#: assets/dist/js/wpdfv.js:1
-#: assets/src/js/frontend/wpdfv.js:495
+#: assets/dist/js/wpdfv.js:3
+msgid "More"
+msgstr ""
+
+#: assets/dist/js/wpdfv.js:3
 msgid "Close reader settings"
 msgstr ""
 
-#: src/Admin/SettingsApi.php assets/src/js/admin/wpdfv-admin.js
-msgid "Another settings save is in progress. Please try again."
+#. translators: %s: Source URL for printed Reader Mode content.
+#: assets/dist/js/wpdfv.js:4
+#, js-format
+msgid "Source: %s"
 msgstr ""
 
-#: src/Admin/SettingsApi.php assets/src/js/admin/wpdfv-admin.js
-msgid "Settings changed in another session. Reload the page before saving."
+#: blocks/reader-button/block.json
+msgctxt "block title"
+msgid "Reader Mode Toggle"
 msgstr ""
 
-#: src/Admin/SettingsApi.php
-msgid "Labels must be text."
+#: blocks/reader-button/block.json
+msgctxt "block description"
+msgid "Adds a button that opens the current post in frontend Reader Mode."
 msgstr ""

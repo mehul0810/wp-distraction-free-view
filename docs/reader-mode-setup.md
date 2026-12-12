@@ -6,11 +6,13 @@ Use this guide to put a Reader Mode button on your first article, choose where i
 
 On a new installation, WP Distraction Free View enables Reader Mode for posts and pages and sets button placement to **Manual only**. Existing installations keep their saved content types and placement when you upgrade.
 
-1. Edit a post or page. Add the **Reader Mode Toggle** block where you want the button, or add a **Shortcode** block containing `[wpdfv]`.
+To see your own article in the reader first, open **Settings > Reader Mode > About** and select **Try it on one post**. Choose an eligible published article, or search by title, then select **Open Reader Mode**. The preview opens in a new tab. Return to the settings tab when you are ready to add a button for visitors.
+
+1. Select **Edit to add the button**, or edit a post or page directly. Add the **Reader Mode Toggle** block where you want the button. In the classic editor, enter `[wpdfv]` on its own line.
 2. Update or publish the post or page, then open it on your site.
 3. Select **Read in Reader Mode**. The article opens over the page. Close the reader to return to the page.
 
-To add the button across a whole content type, use [automatic placement](#automatic-placement).
+To add the button across a whole content type, select **Set up automatic placement** and follow the [placement steps](#automatic-placement).
 
 ## Block Placement
 
@@ -44,7 +46,7 @@ If the button is missing on just one item, edit it and open **Reader Mode > Avai
 
 ## URL Activation
 
-Open the reader on an enabled post or page and select **Copy Reader Mode link** in the toolbar. To build a link like the one below, append `?reader-mode=1` to the permalink.
+Open the reader on an enabled post or page and select **Copy Reader Mode link** in the toolbar. On a phone, open **More** to find this action. To build a link like the one below, append `?reader-mode=1` to the permalink.
 
 ```text
 https://example.com/my-post/?reader-mode=1
@@ -54,7 +56,7 @@ If the permalink already has a query string, append `&reader-mode=1`.
 
 ## Reader Preferences and Privacy
 
-Set the default theme, font size, and content width under **Configure > Appearance**. When **Show reader preference controls** is enabled, visitors can change their own reading layout. The plugin saves those choices only in the visitor’s browser, using local storage when available. Previously saved appearance choices still apply if you later hide the controls.
+Set the default theme, font size, and content width under **Configure > Appearance**. When **Show reader preference controls** is enabled, visitors can open **Text settings** on a phone or the **Reader settings** button on desktop to change their reading layout. The plugin saves those choices only in the visitor’s browser, using local storage when available. Previously saved appearance choices still apply if you later hide the controls.
 
 Visitors can also hide media, embeds, or comments when you offer those controls. Reader Mode applies saved visibility choices only while the corresponding control is available.
 

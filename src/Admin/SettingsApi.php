@@ -94,6 +94,28 @@ class SettingsApi {
 	public function register_rest_routes() {
 		register_rest_route(
 			WPDFV_REST_NAMESPACE,
+			'/preview-posts',
+			[
+				'methods'             => WP_REST_Server::READABLE,
+				'callback'            => [ $this, 'get_preview_posts' ],
+				'permission_callback' => [ $this, 'can_manage_settings' ],
+				'args'                => [
+					'search' => [
+						'type'              => 'string',
+						'default'           => '',
+						'sanitize_callback' => 'sanitize_text_field',
+					],
+					'page'   => [
+						'type'    => 'integer',
+						'default' => 1,
+						'minimum' => 1,
+					],
+				],
+			]
+		);
+
+		register_rest_route(
+			WPDFV_REST_NAMESPACE,
 			'/settings',
 			[
 				[
@@ -141,6 +163,60 @@ class SettingsApi {
 	 */
 	public function can_manage_settings() {
 		return current_user_can( 'manage_options' );
+	}
+
+	/**
+	 * Find published, public content that can open Reader Mode.
+	 *
+	 * @param WP_REST_Request $request REST request.
+	 * @return WP_REST_Response
+	 */
+	public function get_preview_posts( WP_REST_Request $request ) {
+		$post_types = array_filter( array_keys( $this->get_public_post_types() ), 'is_post_type_viewable' );
+		if ( empty( $post_types ) ) {
+			return rest_ensure_response(
+				[
+					'posts'   => [],
+					'hasMore' => false,
+				]
+			);
+		}
+
+		$page  = max( 1, (int) $request->get_param( 'page' ) );
+		$query = new \WP_Query(
+			[
+				'post_type'      => array_values( $post_types ),
+				'post_status'    => 'publish',
+				'has_password'   => false,
+				'posts_per_page' => 20,
+				'paged'          => $page,
+				's'              => sanitize_text_field( (string) $request->get_param( 'search' ) ),
+			]
+		);
+		$posts = [];
+		foreach ( $query->posts as $post ) {
+			if ( ! $post instanceof \WP_Post || ! Reader::is_post_enabled_for_post( $post ) ) {
+				continue;
+			}
+			$url = get_permalink( $post );
+			if ( ! $url ) {
+				continue;
+			}
+			$title   = wp_strip_all_tags( get_the_title( $post ) );
+			$posts[] = [
+				'id'      => $post->ID,
+				'title'   => '' !== $title ? $title : __( '(no title)', 'wp-distraction-free-view' ),
+				'url'     => add_query_arg( Reader::QUERY_PARAM, '1', $url ),
+				'editUrl' => current_user_can( 'edit_post', $post->ID ) ? get_edit_post_link( $post->ID, 'raw' ) : null,
+			];
+		}
+
+		return rest_ensure_response(
+			[
+				'posts'   => $posts,
+				'hasMore' => $page < $query->max_num_pages,
+			]
+		);
 	}
 
 	/**
